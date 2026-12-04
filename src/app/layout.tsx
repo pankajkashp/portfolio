@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/providers/AppProviders";
+
+// Display: Archivo (variable width + weight) — headings stretch wide for a confident, engineered feel.
+const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+// Body: Geist — neutral and highly legible at small sizes.
+const body = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const code = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-code", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Pankaj Kashap | AI Engineer & Creative Developer",
@@ -36,13 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="h-full antialiased dark"
-      style={
-        {
-          '--font-geist-sans': 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI"',
-          '--font-geist-mono': 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono"',
-        } as CSSProperties
-      }
+      className={`h-full antialiased dark ${display.variable} ${body.variable} ${code.variable}`}
     >
       <body className="min-h-full bg-background text-foreground">
         <AppProviders>

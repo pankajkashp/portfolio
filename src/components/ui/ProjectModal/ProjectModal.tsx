@@ -70,18 +70,16 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             aria-modal="true"
-            aria-label={`${project.title} Project Details`}
+            aria-label={`${project.title} case study`}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
             <div className="shrink-0 flex items-center justify-between px-6 md:px-8 py-5 bg-[#080910]/95 backdrop-blur-md border-b border-white/10 z-30">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest bg-[#a855f7]/10 text-[#a855f7] border border-[#a855f7]/25 shrink-0">
-                  Project Details
-                </span>
-                <h2 className="text-lg md:text-2xl font-bold text-white tracking-tight truncate">
+                <h2 className="type-wide text-lg md:text-2xl font-bold text-white tracking-tight truncate">
                   {project.title}
                 </h2>
+                <span className="hidden md:inline text-sm text-[var(--mist)] truncate">{project.kind}</span>
               </div>
 
               <div className="flex items-center gap-2.5 sm:gap-3">
@@ -90,9 +88,9 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#a855f7] hover:bg-[#9333ea] text-white transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)]"
+                    className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[#a855f7] hover:bg-[#9333ea] text-white transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)]"
                   >
-                    <span>Live Demo</span>
+                    <span>Open live site</span>
                     <ExternalLink size={13} />
                   </a>
                 )}
@@ -101,10 +99,10 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/5 hover:bg-white/10 text-white/90 border border-white/10 transition-colors"
+                    className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-white/90 border border-white/10 transition-colors"
                   >
                     <GitBranch size={13} />
-                    <span>Code</span>
+                    <span>View code</span>
                   </a>
                 )}
 
@@ -130,37 +128,70 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
                   alt={project.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 80vw"
-                  unoptimized
                   priority
                   className="object-contain p-2 md:p-4"
                 />
               </div>
 
-              {/* Title & Description */}
+              {/* Story */}
               <div className="space-y-4">
-                <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
-                  {project.title}
-                </h1>
-                <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-3xl">
+                <p className="text-2xl md:text-3xl leading-snug text-[var(--bone)] max-w-[34ch]">
                   {project.description}
                 </p>
+                {project.status && (
+                  <span className="inline-block rounded-full border border-[#a855f7]/40 px-2.5 py-0.5 text-[12px] text-[#d8b4fe]">
+                    {project.status}
+                  </span>
+                )}
               </div>
 
-              {/* Technologies */}
-              <div className="space-y-3 pt-2">
-                <h4 className="text-xs font-mono uppercase tracking-widest text-white/40">
-                  Technologies Used
-                </h4>
-                <div className="flex flex-wrap gap-2.5">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-white/80 border border-white/10"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+              <dl className="grid gap-6 md:grid-cols-2 md:gap-10">
+                <div>
+                  <dt className="mb-2 text-sm text-[var(--mist)]">The problem</dt>
+                  <dd className="text-base leading-relaxed text-white/80">{project.problem}</dd>
                 </div>
+                <div>
+                  <dt className="mb-2 text-sm text-[var(--mist)]">What I built</dt>
+                  <dd className="text-base leading-relaxed text-white/80">{project.solution}</dd>
+                </div>
+              </dl>
+
+              <div>
+                <h3 className="mb-3 text-sm font-normal tracking-normal text-[var(--mist)]">How it works</h3>
+                <ol className="flex flex-wrap items-center gap-x-2 gap-y-2">
+                  {project.flow.map((step, i) => (
+                    <li key={step} className="flex items-center gap-2">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-white/10 py-1 pl-1 pr-3 text-sm text-white/85">
+                        <span className="grid size-6 place-items-center rounded-full bg-[#a855f7] text-[11px] text-white tabular-nums">{i + 1}</span>
+                        {step}
+                      </span>
+                      {i < project.flow.length - 1 && <span aria-hidden className="h-px w-4 bg-white/20" />}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div>
+                <h3 className="mb-3 text-sm font-normal tracking-normal text-[var(--mist)]">What it does</h3>
+                <ul className="grid gap-2.5">
+                  {project.highlights.map((h) => (
+                    <li key={h} className="flex gap-3 text-base leading-relaxed text-white/80">
+                      <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-[#a855f7]" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="mb-3 text-sm font-normal tracking-normal text-[var(--mist)]">Built with</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {project.technologies.map((tech) => (
+                    <li key={tech} className="rounded-md border border-white/10 px-2.5 py-1 text-[13px] text-white/75">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               {/* Prominent Action Links & Close */}
@@ -171,9 +202,9 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_25px_rgba(168,85,247,0.4)]"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-semibold text-sm transition-all shadow-[0_0_25px_rgba(168,85,247,0.4)]"
                     >
-                      <span>Launch Live Demo</span>
+                      <span>Open live site</span>
                       <ArrowUpRight size={15} />
                     </a>
                   )}
@@ -182,17 +213,17 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider border border-white/10 transition-colors"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-semibold text-sm border border-white/10 transition-colors"
                     >
                       <GitBranch size={15} />
-                      <span>View Repository</span>
+                      <span>View code</span>
                     </a>
                   )}
                 </div>
 
                 <button
                   onClick={onClose}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] text-white/60 hover:text-white border border-white/10 text-xs font-mono uppercase tracking-widest transition-colors"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] text-white/60 hover:text-white border border-white/10 text-sm transition-colors"
                 >
                   Close
                 </button>

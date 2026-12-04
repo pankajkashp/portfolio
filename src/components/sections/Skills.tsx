@@ -1,373 +1,299 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useRef, useState, useSyncExternalStore } from 'react';
+import dynamic from 'next/dynamic';
+import { motion, useInView } from 'framer-motion';
 import { Section } from '@/components/layout/Section';
-import { useCursorStore } from '@/store/useCursorStore';
-import { 
-  Network, Database, Brain, Cpu, Sparkles, Bot, LineChart, 
-  CheckCircle2, Rocket, KeyRound, UserCheck, Boxes, ShieldCheck, 
-  Workflow, CheckCheck, CreditCard, Wallet, Code2, PenTool, 
-  Terminal, Shield, Layers, Layout, Server, Cloud, Globe, GitBranch
-} from 'lucide-react';
+import { coreSkillIds, stackGroups, stackProjects, stackSkills, type StackSkill } from '@/data/stack';
+import type { StackFocus } from '@/components/three/StackGraph';
+import { cn } from '@/lib/utils';
 
-gsap.registerPlugin(ScrollTrigger);
+// three.js only loads on desktop, and only when the section is close to the viewport.
+const StackGraph = dynamic(() => import('@/components/three/StackGraph').then((m) => m.StackGraph), {
+  ssr: false,
+  loading: () => <GraphLoading />,
+});
 
-// ─── HIGH-FIDELITY CUSTOM VECTOR ICONS ───
-const ReactIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="-11.5 -10.23174 23 20.46348" fill="none">
-    <ellipse rx="11" ry="4.2" stroke="currentColor" strokeWidth="1.3" />
-    <ellipse rx="11" ry="4.2" transform="rotate(60)" stroke="currentColor" strokeWidth="1.3" />
-    <ellipse rx="11" ry="4.2" transform="rotate(120)" stroke="currentColor" strokeWidth="1.3" />
-    <circle r="1.8" fill="currentColor" />
-  </svg>
-);
-
-const TypeScriptIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <div className={`${className} rounded-[4px] bg-[#3178c6] flex items-center justify-center text-white font-bold text-[10px] select-none font-mono leading-none`}>
-    TS
-  </div>
-);
-
-const JavaScriptIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <div className={`${className} rounded-[4px] bg-[#f7df1e] flex items-center justify-center text-black font-bold text-[10px] select-none font-mono leading-none`}>
-    JS
-  </div>
-);
-
-const NextJsIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 180 180" fill="none">
-    <circle cx="90" cy="90" r="86" fill="black" stroke="white" strokeWidth="6" />
-    <path d="M149.508 157.52L69.142 54H54V125.97H66.6214V69.9674L139.999 164.845C143.333 162.614 146.509 160.165 149.508 157.52Z" fill="white" />
-    <rect x="115" y="54" width="12" height="72" fill="white" />
-  </svg>
-);
-
-const TailwindIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none">
-    <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.336 6.182 14.975 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.336 13.382 8.975 12 6.001 12z" fill="currentColor" />
-  </svg>
-);
-
-const FramerMotionIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none">
-    <path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z" fill="currentColor" />
-  </svg>
-);
-
-const NodeIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 32 32" fill="none">
-    <path d="M16 3L3.88 10v14L16 31l12.12-7V10L16 3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" fill="currentColor" fillOpacity="0.1" />
-    <path d="M16 11v10M11 13.5l5 2.5 5-2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
-const PythonIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 128 128" fill="none">
-    <path d="M63.086 4.062c-29.215 0-27.424 12.673-27.424 12.673l.035 13.129h27.848v3.938H25.047s-18.421 2.083-18.421 27.351c0 25.269 16.084 24.364 16.084 24.364h9.605v-13.48c0-15.429 13.313-15.013 13.313-15.013h27.494s12.896-.208 12.896-12.674V16.735S88.666 4.062 63.086 4.062zm-15.013 8.3c2.709 0 4.931 2.222 4.931 4.931 0 2.708-2.222 4.93-4.931 4.93-2.708 0-4.93-2.222-4.93-4.93 0-2.709 2.222-4.931 4.93-4.931z" fill="#387eb8" />
-    <path d="M64.914 123.938c29.215 0 27.424-12.673 27.424-12.673l-.035-13.129H64.455v-3.938h38.498s18.421-2.083 18.421-27.351c0-25.269-16.084-24.364-16.084-24.364h-9.605v13.48c0 15.429-13.313 15.013-13.313 15.013H54.878s-12.896.208-12.896 12.674v27.609s-2.648 12.679 22.932 12.679zm15.013-8.3c-2.709 0-4.931-2.222-4.931-4.931 0-2.708 2.222-4.93 4.931-4.93 2.708 0 4.93 2.222 4.93 4.93 0 2.709-2.222 4.931-4.93 4.931z" fill="#ffe052" />
-  </svg>
-);
-
-const PostgresIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 64 64" fill="none">
-    <path d="M32 6C18.745 6 8 16.745 8 30c0 8.837 4.776 16.559 12 20.73V58h24v-7.27C51.224 46.559 56 38.837 56 30 56 16.745 45.255 6 32 6z" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="currentColor" fillOpacity="0.08" />
-    <path d="M24 24c0-4.418 3.582-8 8-8s8 3.582 8 8M20 34c0-2 2-4 6-4M44 34c0-2-2-4-6-4M28 42h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-  </svg>
-);
-
-const DockerIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 64 64" fill="none">
-    <path d="M59.5 28.5c-.8-.6-3.8-1.5-7.5-.3-1.2-3.1-4.2-5.2-7.8-5.2h-2.2v4.8h-4.4V23H33v4.8h-4.4V23h-4.6v4.8h-4.4V23H15v14.4c0 9.2 7.4 16.6 16.6 16.6 12.3 0 22.8-8.2 25.7-20.1 2.3-.2 5-1.5 6.3-4.1-.7-.6-2.5-.8-4.1-.4z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" fill="currentColor" fillOpacity="0.08" />
-    <rect x="24" y="15" width="4.6" height="4.4" rx="1" fill="currentColor" />
-    <rect x="33" y="15" width="4.6" height="4.4" rx="1" fill="currentColor" />
-    <rect x="33" y="7" width="4.6" height="4.4" rx="1" fill="currentColor" />
-  </svg>
-);
-
-const PrismaIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none">
-    <path d="M19.99 18.25L12.78 1.48C12.59 1.04 12.01 0.94 11.69 1.29L3.18 10.74C2.92 11.03 2.95 11.47 3.24 11.73L13.88 21.36C14.21 21.65 14.71 21.53 14.88 21.13L19.99 18.25Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" fill="currentColor" fillOpacity="0.1" />
-  </svg>
-);
-
-const GitHubIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-  </svg>
-);
-
-const FastApiIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none">
-    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.8" fill="currentColor" fillOpacity="0.1" />
-    <path d="M13 3L6 14H12L11 21L18 10H12L13 3Z" fill="currentColor" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-  </svg>
-);
-
-const RazorpayIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M13.5 2L6 16.5H11.5L8.5 22L18 7.5H12.5L13.5 2Z" />
-  </svg>
-);
-
-interface SkillItem {
-  name: string;
-  icon: React.ComponentType<{ className?: string }>;
-  accent: {
-    color: string;
-    border: string;
-    glow: string;
-  };
+function GraphLoading() {
+  return (
+    <div className="grid h-full place-items-center">
+      <span className="size-2 animate-ping rounded-full bg-[var(--accent)]" />
+    </div>
+  );
 }
 
-// ─── SKILLS CATEGORY DATA ───
-const frontendSkills: SkillItem[] = [
-  { name: 'React', icon: ReactIcon, accent: { color: 'text-[#38bdf8]', border: 'group-hover:border-[#38bdf8]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(56,189,248,0.12)]' } },
-  { name: 'TypeScript', icon: TypeScriptIcon, accent: { color: 'text-[#3178c6]', border: 'group-hover:border-[#3178c6]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(49,120,198,0.12)]' } },
-  { name: 'Next.js', icon: NextJsIcon, accent: { color: 'text-white', border: 'group-hover:border-white/40', glow: 'group-hover:shadow-[0_0_20px_rgba(255,255,255,0.12)]' } },
-  { name: 'JavaScript', icon: JavaScriptIcon, accent: { color: 'text-[#f7df1e]', border: 'group-hover:border-[#f7df1e]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(247,223,30,0.12)]' } },
-  { name: 'Tailwind CSS', icon: TailwindIcon, accent: { color: 'text-[#38bdf8]', border: 'group-hover:border-[#38bdf8]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(56,189,248,0.12)]' } },
-  { name: 'HTML5', icon: Layout, accent: { color: 'text-[#f97316]', border: 'group-hover:border-[#f97316]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(249,115,22,0.12)]' } },
-  { name: 'CSS3', icon: Layers, accent: { color: 'text-[#3b82f6]', border: 'group-hover:border-[#3b82f6]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(59,130,246,0.12)]' } },
-  { name: 'Framer Motion', icon: FramerMotionIcon, accent: { color: 'text-[#c084fc]', border: 'group-hover:border-[#c084fc]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(192,132,252,0.12)]' } },
-];
+type Mode = 'pending' | 'graph' | 'list';
 
-const backendSkills: SkillItem[] = [
-  { name: 'Node.js', icon: NodeIcon, accent: { color: 'text-[#22c55e]', border: 'group-hover:border-[#22c55e]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(34,197,94,0.12)]' } },
-  { name: 'Express.js', icon: Server, accent: { color: 'text-slate-200', border: 'group-hover:border-slate-300/40', glow: 'group-hover:shadow-[0_0_20px_rgba(226,232,240,0.12)]' } },
-  { name: 'Python', icon: PythonIcon, accent: { color: 'text-[#387eb8]', border: 'group-hover:border-[#387eb8]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(56,126,184,0.12)]' } },
-  { name: 'FastAPI', icon: FastApiIcon, accent: { color: 'text-[#009688]', border: 'group-hover:border-[#009688]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(0,150,136,0.12)]' } },
-  { name: 'PostgreSQL', icon: PostgresIcon, accent: { color: 'text-[#60a5fa]', border: 'group-hover:border-[#60a5fa]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(96,165,250,0.12)]' } },
-  { name: 'SQL', icon: Database, accent: { color: 'text-[#38bdf8]', border: 'group-hover:border-[#38bdf8]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(56,189,248,0.12)]' } },
-  { name: 'Prisma', icon: PrismaIcon, accent: { color: 'text-[#2dd4bf]', border: 'group-hover:border-[#2dd4bf]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(45,212,191,0.12)]' } },
-  { name: 'REST APIs', icon: Network, accent: { color: 'text-[#c084fc]', border: 'group-hover:border-[#c084fc]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(192,132,252,0.12)]' } },
-];
+const noSubscribe = () => () => {};
+let cachedMode: Mode | null = null;
 
-const aimlSkills: SkillItem[] = [
-  { name: 'Python', icon: PythonIcon, accent: { color: 'text-[#387eb8]', border: 'group-hover:border-[#387eb8]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(56,126,184,0.12)]' } },
-  { name: 'Machine Learning', icon: Brain, accent: { color: 'text-[#a855f7]', border: 'group-hover:border-[#a855f7]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(168,85,247,0.12)]' } },
-  { name: 'Data Processing', icon: Cpu, accent: { color: 'text-[#818cf8]', border: 'group-hover:border-[#818cf8]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(129,140,248,0.12)]' } },
-  { name: 'ML APIs', icon: Sparkles, accent: { color: 'text-[#fbbf24]', border: 'group-hover:border-[#fbbf24]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(251,191,36,0.12)]' } },
-  { name: 'AI Systems', icon: Bot, accent: { color: 'text-[#c084fc]', border: 'group-hover:border-[#c084fc]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(192,132,252,0.12)]' } },
-  { name: 'Prediction & Analysis', icon: LineChart, accent: { color: 'text-[#38bdf8]', border: 'group-hover:border-[#38bdf8]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(56,189,248,0.12)]' } },
-];
+/** Graph needs WebGL and no reduced-motion preference; checked once on the client. */
+function detectMode(): Mode {
+  if (cachedMode) return cachedMode;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let webgl = false;
+  try {
+    const c = document.createElement('canvas');
+    webgl = Boolean(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    webgl = false;
+  }
+  cachedMode = reduced || !webgl ? 'list' : 'graph';
+  return cachedMode;
+}
 
-const cloudDevopsSkills: SkillItem[] = [
-  { name: 'Docker', icon: DockerIcon, accent: { color: 'text-[#38bdf8]', border: 'group-hover:border-[#38bdf8]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(56,189,248,0.12)]' } },
-  { name: 'AWS', icon: Cloud, accent: { color: 'text-[#f97316]', border: 'group-hover:border-[#f97316]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(249,115,22,0.12)]' } },
-  { name: 'Vercel', icon: NextJsIcon, accent: { color: 'text-white', border: 'group-hover:border-white/40', glow: 'group-hover:shadow-[0_0_20px_rgba(255,255,255,0.12)]' } },
-  { name: 'Neon PostgreSQL', icon: PostgresIcon, accent: { color: 'text-[#00e699]', border: 'group-hover:border-[#00e699]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(0,230,153,0.12)]' } },
-  { name: 'Git', icon: GitBranch, accent: { color: 'text-[#f05032]', border: 'group-hover:border-[#f05032]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(240,80,50,0.12)]' } },
-  { name: 'GitHub', icon: GitHubIcon, accent: { color: 'text-white', border: 'group-hover:border-white/40', glow: 'group-hover:shadow-[0_0_20px_rgba(255,255,255,0.12)]' } },
-  { name: 'CI / Testing', icon: CheckCircle2, accent: { color: 'text-[#fbbf24]', border: 'group-hover:border-[#fbbf24]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(251,191,36,0.12)]' } },
-  { name: 'Deployment', icon: Rocket, accent: { color: 'text-[#a855f7]', border: 'group-hover:border-[#a855f7]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(168,85,247,0.12)]' } },
-];
+function useGraphMode(): Mode {
+  return useSyncExternalStore(noSubscribe, detectMode, () => 'pending' as Mode);
+}
 
-const systemsSkills: SkillItem[] = [
-  { name: 'JWT Authentication', icon: KeyRound, accent: { color: 'text-[#10b981]', border: 'group-hover:border-[#10b981]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(16,185,129,0.12)]' } },
-  { name: 'RBAC', icon: UserCheck, accent: { color: 'text-[#38bdf8]', border: 'group-hover:border-[#38bdf8]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(56,189,248,0.12)]' } },
-  { name: 'Multi-Tenant Systems', icon: Boxes, accent: { color: 'text-[#a855f7]', border: 'group-hover:border-[#a855f7]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(168,85,247,0.12)]' } },
-  { name: 'API Security', icon: ShieldCheck, accent: { color: 'text-[#10b981]', border: 'group-hover:border-[#10b981]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(16,185,129,0.12)]' } },
-  { name: 'Backend Architecture', icon: Workflow, accent: { color: 'text-[#60a5fa]', border: 'group-hover:border-[#60a5fa]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(96,165,250,0.12)]' } },
-  { name: 'Automated Testing', icon: CheckCheck, accent: { color: 'text-[#fbbf24]', border: 'group-hover:border-[#fbbf24]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(251,191,36,0.12)]' } },
-];
+const DESKTOP_QUERY = '(min-width: 1024px)';
+function subscribeDesktop(cb: () => void) {
+  const q = window.matchMedia(DESKTOP_QUERY);
+  q.addEventListener('change', cb);
+  return () => q.removeEventListener('change', cb);
+}
 
-const toolsSkills: SkillItem[] = [
-  { name: 'Razorpay', icon: RazorpayIcon, accent: { color: 'text-[#0284c7]', border: 'group-hover:border-[#0284c7]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(2,132,199,0.12)]' } },
-  { name: 'Payment APIs', icon: Wallet, accent: { color: 'text-[#10b981]', border: 'group-hover:border-[#10b981]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(16,185,129,0.12)]' } },
-  { name: 'VS Code', icon: Code2, accent: { color: 'text-[#38bdf8]', border: 'group-hover:border-[#38bdf8]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(56,189,248,0.12)]' } },
-  { name: 'Figma', icon: PenTool, accent: { color: 'text-[#f43f5e]', border: 'group-hover:border-[#f43f5e]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(244,63,94,0.12)]' } },
-  { name: 'npm', icon: Terminal, accent: { color: 'text-[#ef4444]', border: 'group-hover:border-[#ef4444]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(239,68,68,0.12)]' } },
-  { name: 'Linux', icon: Globe, accent: { color: 'text-[#fbbf24]', border: 'group-hover:border-[#fbbf24]/40', glow: 'group-hover:shadow-[0_0_20px_rgba(251,191,36,0.12)]' } },
-];
+function useIsDesktop() {
+  return useSyncExternalStore(subscribeDesktop, () => window.matchMedia(DESKTOP_QUERY).matches, () => false);
+}
 
-export const Skills = () => {
-  const { setCursorType } = useCursorStore();
-  const sectionRef = useRef<HTMLDivElement>(null);
+const projectTitle = (id: string) => stackProjects.find((p) => p.id === id)?.title ?? '';
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Step 1: Heading reveal
-      gsap.fromTo(
-        '.stack-heading',
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 80%',
-          },
-        }
-      );
+function joinNames(names: string[]) {
+  if (names.length <= 1) return names.join('');
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
 
-      // Panels staggered reveal
-      const panels = gsap.utils.toArray<HTMLElement>('.skill-panel');
-      panels.forEach((panel) => {
-        gsap.fromTo(
-          panel,
-          { y: 35, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: panel,
-              start: 'top 85%',
-            },
-          }
-        );
-      });
+/* ───────── What the current selection means, in words ───────── */
 
-      // Section Ending
-      gsap.fromTo(
-        '.stack-ending',
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '.stack-ending',
-            start: 'top 90%',
-          },
-        }
-      );
-    }, sectionRef);
+function Readout({ focus, hovered }: { focus: StackFocus; hovered: string | null }) {
+  const skill = stackSkills.find((s) => s.id === hovered);
+  let title = 'Hover a tool to see where I’ve used it.';
+  let body: string | null = 'Lines connect each tool to the projects in the middle. Drag the map to turn it.';
+  let list: string[] = [];
 
-    return () => ctx.revert();
-  }, []);
-
-  const renderSkillItem = (skill: SkillItem) => {
-    const Icon = skill.icon;
-    return (
-      <div 
-        key={skill.name}
-        className={`group relative flex items-center gap-3.5 p-3 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.05] ${skill.accent.border} ${skill.accent.glow} transition-all duration-300 hover:-translate-y-0.5`}
-        onMouseEnter={() => setCursorType('hover')}
-        onMouseLeave={() => setCursorType('default')}
-      >
-        <div className={`p-2 rounded-lg bg-white/[0.04] transition-all duration-300 group-hover:scale-105 ${skill.accent.color}`}>
-          <Icon className="w-5 h-5" />
-        </div>
-        <span className="text-sm font-medium tracking-wide text-white/75 group-hover:text-white transition-colors duration-300 truncate">
-          {skill.name}
-        </span>
-      </div>
-    );
-  };
+  if (skill) {
+    title = skill.name;
+    body = skill.usedIn.length
+      ? `Used in ${joinNames(skill.usedIn.map(projectTitle))}.`
+      : 'Part of my toolkit, not in one of the projects listed here yet.';
+  } else if (focus?.kind === 'project') {
+    list = stackSkills.filter((s) => s.usedIn.includes(focus.id)).map((s) => s.name);
+    title = `${projectTitle(focus.id)} runs on ${list.length} of these`;
+    body = null;
+  } else if (focus?.kind === 'group') {
+    const g = stackGroups.find((x) => x.id === focus.id)!;
+    list = stackSkills.filter((s) => s.group === focus.id).map((s) => s.name);
+    title = g.name;
+    body = g.blurb;
+  }
 
   return (
-    <Section id="skills" className="relative bg-[#06060a]">
-      <div ref={sectionRef} className="max-w-7xl mx-auto">
-        
-        {/* Header */}
-        <div className="stack-heading mb-14 md:mb-20 text-center md:text-left">
-          <span className="text-[#a855f7] font-mono text-sm tracking-[0.2em] uppercase mb-3 block">
-            MY STACK &amp; CAPABILITIES
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white max-w-3xl leading-[1.2]">
-            Architecting end-to-end applications with modern frontend, scalable backends, and intelligent systems.
+    <div aria-live="polite" className="min-h-[148px] rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+      <p className="type-wide font-[family-name:var(--font-display)] text-lg font-bold tracking-[-0.01em] text-[var(--bone)]">
+        {title}
+      </p>
+      {body && <p className="mt-2 text-[15px] leading-relaxed text-[var(--mist)]">{body}</p>}
+      {list.length > 0 && <p className="mt-2 text-[15px] leading-relaxed text-[var(--bone)]/80">{list.join(', ')}</p>}
+    </div>
+  );
+}
+
+/* ───────── List view: phones, reduced motion, no WebGL ───────── */
+
+function LayerList({ focus, hovered }: { focus: StackFocus; hovered: string | null }) {
+  return (
+    <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+      {stackGroups.map((g) => {
+        const members = stackSkills.filter((s) => s.group === g.id);
+        return (
+          <section key={g.id} aria-labelledby={`layer-${g.id}`}>
+            <h3
+              id={`layer-${g.id}`}
+              className="type-wide mb-1 text-xl font-bold tracking-[-0.015em] text-[var(--bone)]"
+            >
+              {g.name}
+            </h3>
+            <p className="mb-3.5 text-[15px] text-[var(--mist)]">{g.blurb}</p>
+            <ul className="flex flex-wrap gap-1.5">
+              {members.map((s) => {
+                const lit = hovered === s.id || (focus?.kind === 'project' && s.usedIn.includes(focus.id));
+                const dim = (focus?.kind === 'project' || Boolean(hovered)) && !lit;
+                return (
+                  <li
+                    key={s.id}
+                    className={cn(
+                      'rounded-md border px-2.5 py-1.5 text-sm transition-all duration-300',
+                      lit
+                        ? 'border-[var(--accent)] bg-[var(--accent)]/15 text-[#f3e8ff]'
+                        : 'border-white/10 text-[var(--bone)]/85',
+                      dim && 'opacity-35'
+                    )}
+                  >
+                    {s.name}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ───────── Section ───────── */
+
+export const Skills = () => {
+  const [focus, setFocus] = useState<StackFocus>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const mode = useGraphMode();
+  const desktop = useIsDesktop();
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const near = useInView(stageRef, { once: true, margin: '600px 0px' });
+  const visible = useInView(stageRef, { amount: 0.05 });
+  const showGraph = mode === 'graph' && desktop;
+  const core = coreSkillIds.map((id) => stackSkills.find((s) => s.id === id)).filter((s): s is StackSkill => Boolean(s));
+
+  const toggle = (next: NonNullable<StackFocus>) =>
+    setFocus((cur) => (cur?.kind === next.kind && cur.id === next.id ? null : next));
+
+  const chip = (active: boolean) =>
+    cn(
+      'shrink-0 rounded-full border px-3.5 py-1.5 text-sm transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
+      active
+        ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+        : 'border-white/15 bg-[#06060a]/70 text-[var(--bone)]/85 backdrop-blur-sm hover:border-white/35 hover:text-[var(--bone)]'
+    );
+
+  const label = 'mb-2.5 font-[family-name:var(--font-sans)] text-sm font-normal tracking-normal text-[var(--mist)]';
+
+  const projectChips = (
+    <div>
+      <h3 className={label}>Show a project’s stack</h3>
+      <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+        {stackProjects.map((p) => {
+          const active = focus?.kind === 'project' && focus.id === p.id;
+          return (
+            <button key={p.id} type="button" aria-pressed={active} onClick={() => toggle({ kind: 'project', id: p.id })} className={chip(active)}>
+              {p.title}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  return (
+    <Section id="skills" className="relative bg-[#06060a]" isFullWidth>
+      <div className="mx-auto w-full max-w-[1520px] md:px-4">
+        <header className="mb-10 grid gap-6 md:mb-14 lg:grid-cols-12 lg:items-end">
+          <h2 className="type-wide text-[clamp(2.6rem,6.6vw,6rem)] font-extrabold leading-[0.92] tracking-[-0.04em] text-[var(--bone)] lg:col-span-8">
+            My stack, and where it’s been put to work.
           </h2>
-        </div>
-
-        {/* 6 Category Panels Grid */}
-        <div className="flex flex-col gap-6">
-          
-          {/* 01 — FRONTEND (Full width on desktop) */}
-          <div className="skill-panel w-full flex flex-col p-6 sm:p-8 md:p-10 rounded-[2rem] bg-gradient-to-br from-white/[0.03] to-transparent border border-white/10">
-            <div className="flex items-center gap-3.5 mb-6 border-b border-white/10 pb-4">
-              <span className="text-white/40 font-mono text-xs sm:text-sm">01</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-wide">FRONTEND</h3>
-            </div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
-              {frontendSkills.map(renderSkillItem)}
-            </div>
-          </div>
-
-          {/* 02 — BACKEND & DATA & 03 — AI & ML (Row 2) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            
-            {/* 02 BACKEND & DATA */}
-            <div className="skill-panel p-6 sm:p-8 rounded-[2rem] bg-white/[0.02] border border-white/10 flex flex-col">
-              <div className="flex items-center gap-3.5 mb-6 border-b border-white/10 pb-4">
-                <span className="text-white/40 font-mono text-xs sm:text-sm">02</span>
-                <h3 className="text-lg sm:text-xl font-bold text-white tracking-wide">BACKEND &amp; DATA</h3>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 flex-1 content-start">
-                {backendSkills.map(renderSkillItem)}
-              </div>
-            </div>
-
-            {/* 03 AI & ML */}
-            <div className="skill-panel p-6 sm:p-8 rounded-[2rem] bg-white/[0.02] border border-white/10 flex flex-col">
-              <div className="flex items-center gap-3.5 mb-6 border-b border-white/10 pb-4">
-                <span className="text-white/40 font-mono text-xs sm:text-sm">03</span>
-                <h3 className="text-lg sm:text-xl font-bold text-white tracking-wide">AI &amp; ML</h3>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 flex-1 content-start">
-                {aimlSkills.map(renderSkillItem)}
-              </div>
-            </div>
-
-          </div>
-
-          {/* 04 — CLOUD & DEVOPS (Full width on desktop) */}
-          <div className="skill-panel w-full flex flex-col p-6 sm:p-8 md:p-10 rounded-[2rem] bg-gradient-to-br from-white/[0.03] to-transparent border border-white/10">
-            <div className="flex items-center gap-3.5 mb-6 border-b border-white/10 pb-4">
-              <span className="text-white/40 font-mono text-xs sm:text-sm">04</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-wide">CLOUD &amp; DEVOPS</h3>
-            </div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
-              {cloudDevopsSkills.map(renderSkillItem)}
-            </div>
-          </div>
-
-          {/* 05 — SYSTEMS & 06 — TOOLS & INTEGRATIONS (Row 4) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            
-            {/* 05 SYSTEMS */}
-            <div className="skill-panel p-6 sm:p-8 rounded-[2rem] bg-white/[0.02] border border-white/10 flex flex-col">
-              <div className="flex items-center gap-3.5 mb-6 border-b border-white/10 pb-4">
-                <span className="text-white/40 font-mono text-xs sm:text-sm">05</span>
-                <h3 className="text-lg sm:text-xl font-bold text-white tracking-wide">SYSTEMS</h3>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 flex-1 content-start">
-                {systemsSkills.map(renderSkillItem)}
-              </div>
-            </div>
-
-            {/* 06 TOOLS & INTEGRATIONS */}
-            <div className="skill-panel p-6 sm:p-8 rounded-[2rem] bg-white/[0.02] border border-white/10 flex flex-col">
-              <div className="flex items-center gap-3.5 mb-6 border-b border-white/10 pb-4">
-                <span className="text-white/40 font-mono text-xs sm:text-sm">06</span>
-                <h3 className="text-lg sm:text-xl font-bold text-white tracking-wide">TOOLS &amp; INTEGRATIONS</h3>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 flex-1 content-start">
-                {toolsSkills.map(renderSkillItem)}
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Section Ending */}
-        <div className="stack-ending mt-20 md:mt-28 text-center">
-          <p className="text-lg md:text-xl text-white/60 font-medium max-w-2xl mx-auto leading-relaxed">
-            I learn by building — and every project adds another production-grade capability to my stack.
+          <p className="max-w-[42ch] text-lg leading-relaxed text-[var(--mist)] lg:col-span-4 lg:pb-2">
+            {stackSkills.length} tools across {stackGroups.length} layers. Pick a project to light up exactly what it
+            was built with.
           </p>
-        </div>
+        </header>
 
+        <div className="flex flex-col gap-10 lg:gap-12">
+          {/* Stage */}
+          <div ref={stageRef} className="min-w-0">
+            {showGraph ? (
+              <div className="relative h-[min(88svh,920px)] min-h-[640px] overflow-hidden rounded-[28px] border border-white/[0.07] bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.09),transparent_65%)]">
+                {/* Controls float over the map so it can use the whole stage */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#06060a]/85 to-transparent p-5 pb-12 md:p-6 md:pb-14">
+                  <div className="pointer-events-auto w-fit">{projectChips}</div>
+                </div>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#06060a]/85 to-transparent p-5 pt-12 md:p-6 md:pt-14">
+                  <div className="pointer-events-auto w-fit">
+                    <h3 className={label}>Browse by layer</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {stackGroups.map((g) => {
+                        const active = focus?.kind === 'group' && focus.id === g.id;
+                        return (
+                          <button key={g.id} type="button" aria-pressed={active} onClick={() => toggle({ kind: 'group', id: g.id })} className={chip(active)}>
+                            {g.name}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+                {near && (
+                  <StackGraph
+                    focus={focus}
+                    hovered={hovered}
+                    onHover={setHovered}
+                    onFocus={(f) => f && toggle(f)}
+                    running={visible}
+                  />
+                )}
+              </div>
+            ) : mode === 'pending' ? (
+              <div className="hidden h-[min(88svh,920px)] min-h-[640px] lg:block" />
+            ) : null}
+
+            {/* Phones, reduced motion and no-WebGL get a designed list instead of a shrunken map. */}
+            <div className={cn('flex flex-col gap-8', showGraph ? 'sr-only' : mode === 'pending' ? 'lg:hidden' : '')}>
+              {!showGraph && projectChips}
+              {!showGraph && focus?.kind === 'project' && (
+                <motion.p key={focus.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[15px] text-[var(--bone)]/80">
+                  {projectTitle(focus.id)} uses {stackSkills.filter((s) => s.usedIn.includes(focus.id)).length} of these,
+                  highlighted below.
+                </motion.p>
+              )}
+              <LayerList focus={focus} hovered={hovered} />
+            </div>
+          </div>
+
+          {/* Under the map: the skills that matter most, readable at a glance, plus what the hover means */}
+          <div className="order-first grid min-w-0 gap-8 lg:order-none lg:grid-cols-12 lg:items-start lg:gap-10">
+            <div className={showGraph ? 'lg:col-span-8' : 'lg:col-span-12'}>
+              <h3 className={label}>What I use most</h3>
+              <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-4">
+                {core.map((s) => {
+                  const active = hovered === s.id;
+                  return (
+                    <li key={s.id}>
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(s.id)}
+                        onPointerLeave={(e) => e.pointerType === 'mouse' && setHovered(null)}
+                        onFocus={() => setHovered(s.id)}
+                        onBlur={() => setHovered(null)}
+                        onClick={() => setHovered((cur) => (cur === s.id ? null : s.id))}
+                        className="group flex w-full flex-col items-start gap-0.5 border-b border-white/[0.08] py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] lg:py-4"
+                      >
+                        <span
+                          className={cn(
+                            'type-wide font-[family-name:var(--font-display)] text-lg font-bold leading-tight tracking-[-0.015em] transition-colors duration-300 lg:text-[1.45rem]',
+                            active ? 'text-[#d8b4fe]' : 'text-[var(--bone)] group-hover:text-[#d8b4fe]'
+                          )}
+                        >
+                          {s.name}
+                        </span>
+                        <span className="shrink-0 text-[13px] tabular-nums text-[var(--mist)]">
+                          {s.usedIn.length} {s.usedIn.length === 1 ? 'project' : 'projects'}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {showGraph && (
+              <div className="lg:col-span-4 lg:pt-8">
+                <Readout focus={focus} hovered={hovered} />
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </Section>
   );
 };
-

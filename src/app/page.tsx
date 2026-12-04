@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useCallback, useState } from 'react';
 import { HeroLanding } from '@/components/sections/HeroLanding';
 import { About } from '@/components/sections/About';
 import { Skills } from '@/components/sections/Skills';
@@ -11,22 +11,15 @@ import { Contact } from '@/components/sections/Contact';
 import { Preloader } from '@/components/layout/Preloader';
 import { Navbar } from '@/components/layout/Navbar';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
-import { AnimatePresence } from 'framer-motion';
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Artificial delay for preloader (adjust or remove if not needed)
-    const timer = setTimeout(() => setLoading(false), 2000);
-    return () => clearTimeout(timer);
-  }, []);
+  // The preloader decides when to reveal (real load progress, once per session) — no fixed delay.
+  const reveal = useCallback(() => setLoading(false), []);
 
   return (
     <main className="relative bg-[#06060a] overflow-hidden" id="home">
-      <AnimatePresence>
-        {loading && <Preloader onComplete={() => setLoading(false)} />}
-      </AnimatePresence>
+      <Preloader onReveal={reveal} />
       
       {!loading && (
         <>

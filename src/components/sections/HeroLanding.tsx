@@ -499,7 +499,7 @@ export const HeroLanding = () => {
           <Reveal variant="fadeUp" delay={0.25}>
             <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[96px] xl:text-[108px] font-black tracking-tight text-white leading-[0.98]">
               Hey, I&apos;m <br />
-              <span className="bg-gradient-to-r from-white via-white to-[#a855f7] bg-clip-text text-transparent drop-shadow-[0_0_40px_rgba(168,85,247,0.38)]">
+              <span className="inline-block pb-[0.14em] -mb-[0.14em] bg-gradient-to-r from-white via-white to-[#a855f7] bg-clip-text text-transparent drop-shadow-[0_0_40px_rgba(168,85,247,0.38)]">
                 Pankaj
               </span>
             </h1>

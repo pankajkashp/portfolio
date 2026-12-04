@@ -15,6 +15,10 @@
   --text-secondary: #a0a0b8;
   --text-muted: #55556a;
 
+  /* Text tones used by the projects section (AA contrast on #06060a) */
+  --bone: #ece8f3;
+  --mist: #9c98ab;
+
   --glass-bg: rgba(255, 255, 255, 0.025);
   --glass-border: rgba(255, 255, 255, 0.06);
 }
@@ -28,8 +32,9 @@
   --color-accent-glow: rgba(var(--accent-rgb), 0.3);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
-  --font-sans: var(--font-geist-sans), Inter, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-code), ui-monospace, monospace;
 }
 
 /* ── Keyframes ── */
@@ -57,10 +62,16 @@
     color: var(--accent);
   }
 
-  h1, h2, h3, h4, h5, h6 { @apply tracking-tighter font-semibold; }
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tighter font-semibold;
+    font-family: var(--font-display);
+  }
 }
 
 @layer components {
+  /* Stretch Archivo's width axis for display headlines */
+  .type-wide { font-variation-settings: "wdth" 118; }
+
   .motion-heavy {
     transform: translate3d(0, 0, 0);
     will-change: transform, opacity;

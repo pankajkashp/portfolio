@@ -9,6 +9,7 @@ const navLinks = [
   { name: 'Home', href: '#home' },
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Websites', href: '/business' },
   { name: 'Certifications', href: '#certifications' },
   { name: 'Education', href: '#education' },
   { name: 'About', href: '#about' },
@@ -48,6 +49,7 @@ export function Navbar() {
   }, []);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!href.startsWith('#')) return; // separate page, e.g. /business: normal navigation
     e.preventDefault();
     setIsMobileMenuOpen(false);
     if (lenis) {
