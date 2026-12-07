@@ -1,122 +1,152 @@
 <div align="center">
-  
-  # ✨ Pankaj Kashyap Portfolio
 
-  <a href="https://your-portfolio-url.com">
-    <img src="/readme-assest/landing.png" alt="Pankaj Portfolio Preview" width="100%" style="border-radius: 12px; margin: 15px 0; box-shadow: 0 8px 24px rgba(0,0,0,0.1);" />
-  </a>
+# Pankaj Kashyap · Portfolio
 
-  <p align="center">
-    <strong>A cinematic, single-page portfolio built with Next.js</strong><br>
-    <em>Blending motion, storytelling, and practical contact flows into one polished experience.</em>
-  </p>
+**Full-Stack & AI Engineer · Final-year B.Tech CSE (AI) · Open to SDE roles, class of 2027**
 
-  <p align="center">
-    <a href="#-key-features">Features</a> •
-    <a href="#-tech-stack">Tech Stack</a> •
-    <a href="#-getting-started">Getting Started</a> •
-    <a href="#-project-structure">Structure</a>
-  </p>
+A one-page portfolio built to show real work fast: a dot-matrix hero, a scroll-driven About, project cards that stack as you scroll, and one-tap contact on email or WhatsApp.
 
-  ---
+<img src="docs/screenshots/hero.jpg" alt="Hero: dot-matrix portrait next to the intro" width="100%" />
+
+[Sections](#sections) · [Tech stack](#tech-stack) · [Run it locally](#run-it-locally) · [Edit the content](#edit-the-content) · [Structure](#project-structure)
+
 </div>
 
-## 🚀 The Vision
+---
 
-This site is designed to feel like a personal product launch: **fast, expressive, and easy to explore.** It's not just a list of links; it is a guided experience that makes it easy for someone to understand your work and reach out directly.
+## Sections
 
-## ✨ Key Features
+### Preloader
+A `</>` builds itself out of flickering code characters while a fake `npm run build` log runs alongside. The percentage is tied to real page load.
 
-- 🎬 **Cinematic Landing Page:** Parallax and reveal effects to wow visitors instantly.
-- 📬 **Contact-First Approach:** A direct "Hire Me" path connected to Resend for instant email delivery.
-- 🧩 **Modular Architecture:** All content lives in `src/data` for incredibly simple editing.
-- 🧭 **Dashboard Experience:** A dedicated space for browsing deeper content in an interactive format.
-- 🚀 **SEO Optimized:** Metadata pre-configured in the root layout and shared SEO config.
-- 🗄️ **Database Ready:** Prisma schema built-in for storing projects, experience, skills, and settings.
+<img src="docs/screenshots/preloader.jpg" alt="Preloader: a code glyph assembling from characters" width="100%" />
 
-## 🛠 Tech Stack
+### Hero
+The portrait is drawn with thousands of WebGL particles sampled from a photo. Move the cursor through it and the dots scatter, then spring back. On phones the portrait sits under the intro instead of behind it.
 
-Built with cutting-edge web technologies:
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/mobile-hero.jpg" alt="Hero on mobile" /></td>
+    <td width="50%"><img src="docs/screenshots/mobile-portrait.jpg" alt="Dot portrait on mobile" /></td>
+  </tr>
+</table>
 
-- **Framework:** [Next.js 16](https://nextjs.org/) & [React 18](https://react.dev/)
-- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
-- **Animations:** [Framer Motion](https://www.framer.com/motion/) & [GSAP](https://gsap.com/)
-- **State Management:** [Zustand](https://github.com/pmndrs/zustand)
-- **Database:** [Prisma](https://www.prisma.io/)
-- **Emails:** [Resend](https://resend.com/)
-- **Smooth Scrolling:** [Lenis](https://lenis.studiofreight.com/)
+### About
+The word **PANKAJ** is a window: scrolling zooms through the letters into the desk photo, then the story slides in.
 
-## 📸 Screenshots
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/about-portal.jpg" alt="About: zooming through the letters" /></td>
+    <td width="50%"><img src="docs/screenshots/about.jpg" alt="About: headline over the desk photo" /></td>
+  </tr>
+</table>
 
-Replace the placeholders in `public/readme/` with real images to showcase your work!
+### Skills
+A full-width 3D map of the stack, with every tool linked to the projects that use it. Pick a project to light up exactly what it runs on.
 
-<details>
-<summary>Click to expand screenshots guidelines</summary>
-<br>
+<img src="docs/screenshots/skills.jpg" alt="Skills: 3D stack map" width="100%" />
 
-- Full landing page screenshot (`landing-page.png`)
-- Mobile view screenshot (`mobile-view.png`)
-- Projects or dashboard screenshot (`projects-view.png`)
-- Contact page screenshot (`contact-view.png`)
+### Projects
+Two doors, closed by default: **Engineering projects** and **Client websites**. Hover opens one a crack; clicking floods the screen black and opens only that category. The browser back button closes the doors again.
 
-</details>
+Inside, project cards stack on top of each other as you scroll (photo on one side, details on the other). Each screenshot is first shown as a blueprint that a scan line peels away, and on hover a lens shows the blueprint underneath.
 
-## 🏁 Getting Started
+<img src="docs/screenshots/doors.jpg" alt="Projects: two category doors" width="100%" />
 
-Follow these steps to set up the project locally.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/project-card.jpg" alt="Stacked project card" /></td>
+    <td width="50%"><img src="docs/screenshots/blueprint-lens.jpg" alt="Blueprint lens on hover" /></td>
+  </tr>
+</table>
 
-### 1. Clone & Install
+### Client websites (`/business`)
+Sites built for businesses get their own light page: a car detailing studio, a video editor's portfolio and a real estate launch template.
+
+<img src="docs/screenshots/business.jpg" alt="Business websites page" width="100%" />
+
+### Certifications and Education
+Certifications are credential passes that swing in from alternate sides, each linking to the certificate. Education years start as outlines and fill in as you scroll, latest first.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/certifications.jpg" alt="Certifications as passes" /></td>
+    <td width="50%"><img src="docs/screenshots/education.jpg" alt="Education years filling on scroll" /></td>
+  </tr>
+</table>
+
+### Contact
+No form. One tap to email (or copy the address), one tap to a WhatsApp chat with a greeting already typed, and the profiles worth checking. A floating WhatsApp button stays on every page.
+
+<img src="docs/screenshots/contact.jpg" alt="Contact: email, WhatsApp and profiles" width="100%" />
+
+---
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Framework | Next.js 16 (App Router), React, TypeScript |
+| Styling | Tailwind CSS 4, Bricolage Grotesque + Instrument Serif |
+| Motion | Framer Motion, GSAP, Lenis smooth scroll |
+| 3D and canvas | three.js, React Three Fiber (skills map), raw WebGL (dot portrait), Canvas 2D (preloader, blueprint) |
+| State | Zustand |
+| Email API | Resend (`/api/send`) |
+| Data | Prisma schema (admin) |
+
+## Run it locally
+
 ```bash
 npm install
 ```
 
-### 2. Environment Variables
-Create a `.env.local` file in the project root:
-```env
-DATABASE_URL="your_postgres_connection_string"
-RESEND_API_KEY="your_resend_api_key"
-```
-> **Note:** If `RESEND_API_KEY` is missing, the contact form fails gracefully with a clear error message.
-
-### 3. Run the Development Server
 ```bash
 npm run dev
 ```
-Open [http://localhost:3001](http://localhost:3001) with your browser to see the result.
 
-## 📁 Project Structure
+Open <http://localhost:3001>.
+
+Optional: copy `.env.example` to `.env.local` and set `RESEND_API_KEY` if you use the `/api/send` route. The public site works without it.
+
+```bash
+npm run build && npm start
+```
+
+## Edit the content
+
+All visible content lives in `src/data/`, so most updates need no component changes.
+
+| File | What it holds |
+|---|---|
+| `personal.ts` | Name, role, email, **WhatsApp number**, location |
+| `projects.ts` | Engineering projects: problem, solution, flow, stack, links |
+| `businessSites.ts` | Client websites shown behind the second door and on `/business` |
+| `skills.ts`, `stack.ts` | Skills and the 3D stack map |
+| `certifications.ts` | Credentials and their verify links |
+| `education.ts` | Degrees and schools |
+| `socials.ts` | GitHub, LinkedIn, LeetCode, Instagram |
+| `seo.ts` | Titles and descriptions |
+
+Images go in `public/` (`public/projects/` for project screenshots, `public/business/<site>/` for client sites).
+
+## Project structure
 
 ```text
 src/
-├── app/               # App Router pages and API routes
-├── components/        # Sections, panels, layouts, animations, and UI pieces
-├── data/              # 📝 Portfolio content and navigation data (Edit this!)
-├── hooks/             # Shared React hooks
-├── lib/               # Utilities
-├── providers/         # App-level providers
-├── store/             # Zustand stores
-└── theme/             # Theme configuration
+├── app/            # Pages (/, /business, /admin) and API routes
+├── components/
+│   ├── layout/     # Navbar, preloader, code glyph
+│   ├── sections/   # Hero, About, Skills, Projects, doors, Certifications, Education, Contact
+│   ├── three/      # Dot portrait (WebGL)
+│   ├── business/   # /business showcase
+│   └── ui/         # Blueprint reveal, WhatsApp button, shared pieces
+├── data/           # Portfolio content (edit this)
+├── hooks/  lib/  providers/  store/
+docs/screenshots/   # Images used in this README
 ```
 
-## ✍️ Customizing Your Content
+## Contact
 
-Most of the visible content lives in the data files under `src/data/`. You can edit these quickly without touching the UI components!
-
-- 👤 `src/data/personal.ts` - Name, role, bio, hero copy, and focus areas.
-- 🧭 `src/data/navigation.ts` - Navigation links.
-- 💼 `src/data/projects.ts` - Project showcase content.
-- 📈 `src/data/experience.ts` - Experience timeline.
-- 🛠️ `src/data/skills.ts` - Skill list.
-- 🔗 `src/data/socials.ts` - Social links.
-
-## 🚀 Deployment
-
-- Configure your environment variables in your hosting platform (Vercel, Netlify, etc.).
-- Ensure assets in `public/` (like hero images and PDFs) are uploaded.
-- Confirm your database and Resend credentials are set up for production.
-
----
-
-<div align="center">
-  Built with ❤️ by Pankaj Kashyap
-</div>
+- Email: [pankajkashap26@gmail.com](mailto:pankajkashap26@gmail.com)
+- LinkedIn: [pankajkashp](https://www.linkedin.com/in/pankajkashp/)
+- GitHub: [pankajkashp](https://github.com/pankajkashp)

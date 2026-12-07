@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { personalInfo } from '@/data/personal';
 import { useCursorStore } from '@/store/useCursorStore';
@@ -105,7 +105,22 @@ const LeetCodeIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const MD = '(min-width: 768px)';
+/** True from the md breakpoint up. Server render assumes desktop. */
+function useIsDesktop() {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(MD);
+      m.addEventListener('change', cb);
+      return () => m.removeEventListener('change', cb);
+    },
+    () => window.matchMedia(MD).matches,
+    () => true
+  );
+}
+
 export const HeroLanding = () => {
+  const isDesktop = useIsDesktop();
   const { setCursorType } = useCursorStore();
   const prefersReducedMotion = useReducedMotion();
 
@@ -359,6 +374,7 @@ export const HeroLanding = () => {
       </div>
 
       {/* ─── CHARACTER PORTRAIT (Prominent Right Side) ─── */}
+      {isDesktop && (
       <div className="absolute inset-0 z-10 select-none pointer-events-none flex items-center justify-end">
         <motion.div
           className="relative w-full h-full flex items-end justify-end pr-0 md:pr-[2%] lg:pr-[3%]"
@@ -386,6 +402,7 @@ export const HeroLanding = () => {
           <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#06060a] to-transparent z-20 pointer-events-none hidden md:block" />
         </motion.div>
       </div>
+      )}
 
       {/* ─── FLOATING TECHNOLOGY ICONS (Moved Right Framing Character) ─── */}
       <div className="absolute inset-0 pointer-events-none z-20 hidden md:block">
@@ -642,6 +659,14 @@ export const HeroLanding = () => {
           </Reveal>
         </div>
       </div>
+
+      {/* Phones: the portrait sits below the content instead of behind it */}
+      {!isDesktop && (
+        <div className="relative z-10 -mb-6 -mt-16 flex select-none justify-center">
+          <DotPortrait alt={personalInfo.name} className="relative h-[62svh] max-w-full" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#06060a] via-[#06060a]/70 to-transparent" />
+        </div>
+      )}
 
       {/* ─── BOTTOM SCROLL TO EXPLORE INDICATOR ─── */}
       <div className="relative z-30 w-full flex flex-col items-center justify-center pt-6 pointer-events-none">
