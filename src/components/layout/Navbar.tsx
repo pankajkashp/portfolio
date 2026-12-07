@@ -7,12 +7,12 @@ import { useLenis } from '@studio-freight/react-lenis';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
   { name: 'Websites', href: '/business' },
   { name: 'Certifications', href: '#certifications' },
   { name: 'Education', href: '#education' },
-  { name: 'About', href: '#about' },
   { name: 'Contact', href: '#contact' },
 ];
 

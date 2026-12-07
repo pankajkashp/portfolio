@@ -1,11 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { MessageCircle } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { personalInfo } from '@/data/personal';
 
 export function WhatsAppButton() {
-  const phoneNumber = '1234567890'; // Placeholder, replace with actual
-  const message = 'Hi, I came across your portfolio and would like to discuss a project.';
+  const phoneNumber = personalInfo.whatsapp;
+  if (!phoneNumber) return null; // no number set: never send visitors to a wrong chat
+  const message = 'Hi Pankaj, I came across your portfolio and would like to talk.';
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -21,7 +23,7 @@ export function WhatsAppButton() {
       className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-lg hover:shadow-xl hover:shadow-[#25D366]/20 transition-shadow"
       aria-label="Chat on WhatsApp"
     >
-      <MessageCircle size={28} />
+      <WhatsAppIcon size={30} />
     </motion.a>
   );
 }

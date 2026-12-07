@@ -9,6 +9,8 @@ interface PersonalInfo {
   role: string;
   location: string;
   email: string;
+  /** WhatsApp number with country code, digits only (e.g. 919876543210). Empty hides every WhatsApp button. */
+  whatsapp: string;
   resumeUrl: string;
   about: {
     short: string;
@@ -31,6 +33,7 @@ export const personalInfo: PersonalInfo = {
   role: 'AI Engineer + Full Stack Developer + Creative Developer',
   location: 'India',
   email: 'pankajkashap26@gmail.com',
+  whatsapp: '917681977854',
   resumeUrl: '/resume.pdf',
   about: {
     short: 'Passionate about building intelligent digital experiences using AI, full stack development, and modern web technologies.',

@@ -7,27 +7,27 @@ export interface Education {
 
 export const education: Education[] = [
   {
-    degree: 'Bachelor of Technology — Computer Science and Engineering (Artificial Intelligence)',
-    institution: 'KIET Group Of Institutions, Ghaziabad',
+    degree: 'B.Tech, Computer Science & Engineering (AI)',
+    institution: 'KIET Group of Institutions, Ghaziabad',
     year: '2023 – 2027',
-    description: 'Currently pursuing a specialization in Artificial Intelligence with a strong focus on full stack development, modern web technologies, scalable applications, and intelligent systems. Actively building real-world projects involving AI integrations, IoT systems, and interactive digital experiences.'
+    description: 'Specialising in Artificial Intelligence. Most of the products on this site were built alongside the degree, taking what the classroom teaches and putting it to work on real problems.'
   },
   {
-    degree: 'Higher Secondary Education (12th Grade)',
+    degree: 'Class 12, Science',
     institution: 'GSSS Ranghar Nangal',
     year: '2022',
-    description: 'Completed higher secondary education in Science with Biology, securing 92.3%. Built a strong foundation in analytical thinking, problem-solving, and scientific concepts while developing a growing interest in technology and software development.'
+    description: 'Science stream with Biology, completed with 92.3%.'
   },
   {
     degree: 'Diploma in Computer Applications',
     institution: 'Guru Nanak Dev University',
     year: '2023',
-    description: 'Completed foundational training in computer applications, MS Office tools, internet technologies, programming basics, and digital productivity skills.',
+    description: 'Foundations in computer applications, programming basics and internet technologies.',
   },
   {
-    degree: '10th Standard',
+    degree: 'Class 10',
     institution: 'DAV High School, Batala, Punjab',
     year: '2020',
-    description: 'Completed secondary education with **89%**, building a strong academic foundation in mathematics, science, and computer fundamentals.',
+    description: 'Completed with 89%, with a strong base in mathematics and science.',
   }
 ];

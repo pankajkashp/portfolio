@@ -190,11 +190,11 @@ export const Skills = () => {
       <div className="mx-auto w-full max-w-[1520px] md:px-4">
         <header className="mb-10 grid gap-6 md:mb-14 lg:grid-cols-12 lg:items-end">
           <h2 className="type-wide text-[clamp(2.6rem,6.6vw,6rem)] font-extrabold leading-[0.92] tracking-[-0.04em] text-[var(--bone)] lg:col-span-8">
-            My stack, and where it’s been put to work.
+            My stack, mapped to real work.
           </h2>
           <p className="max-w-[42ch] text-lg leading-relaxed text-[var(--mist)] lg:col-span-4 lg:pb-2">
-            {stackSkills.length} tools across {stackGroups.length} layers. Pick a project to light up exactly what it
-            was built with.
+            {stackSkills.length} tools across {stackGroups.length} layers, each one tied to a project it shipped in. Pick
+            a project to see exactly what it runs on.
           </p>
         </header>
 

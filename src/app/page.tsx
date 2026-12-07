@@ -18,19 +18,18 @@ export default function Home() {
   const reveal = useCallback(() => setLoading(false), []);
 
   return (
-    <main className="relative bg-[#06060a] overflow-hidden" id="home">
+    <main className="relative bg-[#06060a] overflow-x-clip" id="home">
       <Preloader onReveal={reveal} />
       
       {!loading && (
         <>
           <Navbar />
           <HeroLanding />
-
+          <About />
           <Skills />
           <Projects />
           <Certifications />
           <Education />
-          <About />
           <Contact />
           <WhatsAppButton />
         </>

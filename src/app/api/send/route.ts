@@ -1,11 +1,22 @@
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
+import { personalInfo } from '@/data/personal';
 
 export const runtime = 'nodejs';
 
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
 export async function POST(req: Request) {
   try {
-    const { name, message } = await req.json();
+    const body = await req.json();
+    const name = String(body?.name ?? '').trim().slice(0, 120);
+    const email = String(body?.email ?? '').trim().slice(0, 200);
+    const message = String(body?.message ?? '').trim().slice(0, 5000);
+
+    if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json({ success: false, error: 'Please add your name, a valid email and a message.' }, { status: 400 });
+    }
 
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
@@ -14,23 +25,25 @@ export async function POST(req: Request) {
     }
 
     const resend = new Resend(apiKey);
-    const data = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>',
-      to: ['pankajkashap26@gmail.com'],
-      subject: `Portfolio: Message from ${name}`,
+      to: [personalInfo.email],
+      replyTo: email,
+      subject: `Portfolio: message from ${name}`,
       html: `
-        <div style="font-family: 'Inter', sans-serif; padding: 40px; background-color: #050505; color: #ffffff; border-radius: 20px;">
-          <h2 style="color: #3b82f6; margin-bottom: 24px; font-size: 24px; letter-spacing: -0.02em;">New Connection Request</h2>
-          <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 24px; border-radius: 16px;">
-            <p style="margin-bottom: 16px;"><strong style="color: rgba(255,255,255,0.4); text-transform: uppercase; font-size: 10px; letter-spacing: 0.2em;">Sender</strong><br/><span style="font-size: 18px;">${name}</span></p>
-            <p style="margin-bottom: 0;"><strong style="color: rgba(255,255,255,0.4); text-transform: uppercase; font-size: 10px; letter-spacing: 0.2em;">Message</strong><br/><span style="font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.8);">${message}</span></p>
-          </div>
-          <p style="margin-top: 32px; font-size: 12px; color: rgba(255,255,255,0.2); text-align: center;">Sent via your Portfolio Dashboard</p>
+        <div style="font-family: system-ui, sans-serif; padding: 32px; background: #06060a; color: #ece8f3; border-radius: 16px;">
+          <h2 style="margin: 0 0 20px; font-size: 22px;">New message from your portfolio</h2>
+          <p style="margin: 0 0 6px; color: #9c98ab; font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em;">From</p>
+          <p style="margin: 0 0 18px; font-size: 16px;">${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>
+          <p style="margin: 0 0 6px; color: #9c98ab; font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em;">Message</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(message)}</p>
+          <p style="margin: 28px 0 0; color: #9c98ab; font-size: 12px;">Reply to this email to answer ${escapeHtml(name)} directly.</p>
         </div>
       `,
     });
+    if (error) throw error;
 
-    return NextResponse.json({ success: true, data });
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Email Error:', error);
     return NextResponse.json({ success: false, error: 'Failed to send message' }, { status: 500 });

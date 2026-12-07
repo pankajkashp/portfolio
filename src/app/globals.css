@@ -21,6 +21,11 @@
 
   --glass-bg: rgba(255, 255, 255, 0.025);
   --glass-border: rgba(255, 255, 255, 0.06);
+
+  /* Font stacks live here, not only in @theme: Tailwind drops @theme variables that no
+     utility uses, which silently left every heading in the body font. */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
 }
 
 @theme {
@@ -33,7 +38,8 @@
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-code), ui-monospace, monospace;
 }
 
@@ -69,8 +75,8 @@
 }
 
 @layer components {
-  /* Stretch Archivo's width axis for display headlines */
-  .type-wide { font-variation-settings: "wdth" 118; }
+  /* Bricolage at full optical size: tighter, more contrast in the letterforms for big headlines */
+  .type-wide { font-variation-settings: "opsz" 96, "wdth" 100; }
 
   .motion-heavy {
     transform: translate3d(0, 0, 0);

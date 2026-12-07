@@ -9,7 +9,7 @@ import { LinkedinIcon } from '@/components/icons/LinkedinIcon';
 import { GithubIcon } from '@/components/icons/GithubIcon';
 import { portfolioLinks } from '@/data/socials';
 import { Reveal } from '@/components/animations/Reveal';
-import Image from 'next/image';
+import { DotPortrait } from '@/components/three/DotPortrait';
 
 // ─── HIGH-FIDELITY TECH ICONS ───
 const ReactIcon = () => (
@@ -225,7 +225,7 @@ export const HeroLanding = () => {
             </div>
             <div className="flex">
               <span className="w-6 text-white/20 select-none text-right pr-2">3</span>
-              <span className="pl-4"><span className="text-[#93c5fd]">role</span>: <span className="text-[#34d399]">&quot;Full-Stack Engineer&quot;</span>,</span>
+              <span className="pl-4"><span className="text-[#93c5fd]">role</span>: <span className="text-[#34d399]">&quot;Full-Stack &amp; AI Engineer&quot;</span>,</span>
             </div>
             <div className="flex">
               <span className="w-6 text-white/20 select-none text-right pr-2">4</span>
@@ -337,22 +337,22 @@ export const HeroLanding = () => {
           <div className="flex items-center justify-between text-white/80 mb-1.5 border-b border-white/[0.06] pb-1">
             <div className="flex items-center gap-1.5">
               <Activity size={11} className="text-[#22c55e]" />
-              <span className="font-semibold text-[9px] tracking-wider">SYSTEM MONITOR</span>
+              <span className="font-semibold text-[9px] tracking-wider">RECENTLY SHIPPED</span>
             </div>
-            <span className="text-[#22c55e] text-[9px]">ONLINE</span>
+            <span className="text-[#22c55e] text-[9px]">LIVE</span>
           </div>
           <div className="space-y-1 pt-1">
             <div className="flex justify-between">
-              <span className="text-white/40">Uptime</span>
-              <span className="text-white/80">99.98%</span>
+              <span className="text-white/40">CodeSage</span>
+              <span className="text-white/80">AI review</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-white/40">Latency</span>
-              <span className="text-[#38bdf8]">18ms</span>
+              <span className="text-white/40">RecoverAI</span>
+              <span className="text-[#38bdf8]">ML + payments</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-white/40">AI Engine</span>
-              <span className="text-[#a855f7]">Active</span>
+              <span className="text-white/40">Kirana Store</span>
+              <span className="text-[#a855f7]">WhatsApp orders</span>
             </div>
           </div>
         </motion.div>
@@ -375,15 +375,10 @@ export const HeroLanding = () => {
             }}
           />
 
-          {/* Character Image */}
-          <Image
-            src="/pankaj.png"
+          {/* Character as a dot matrix: scatters from the cursor and reassembles */}
+          <DotPortrait
             alt={personalInfo.name}
-            width={1200}
-            height={1600}
-            priority
-            sizes="(max-width: 768px) 85vw, (max-width: 1200px) 52vw, 42vw"
-            className="h-[68vh] sm:h-[74vh] md:h-[82vh] max-h-[820px] w-auto object-contain object-bottom brightness-[0.98] contrast-[1.03] will-change-transform z-10"
+            className="relative z-10 h-[68vh] max-h-[820px] max-w-full sm:h-[74vh] md:h-[82vh]"
           />
 
           {/* Seamless Edge Blends */}
@@ -490,7 +485,7 @@ export const HeroLanding = () => {
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#a855f7]"></span>
               </span>
               <span className="text-[11px] md:text-[12px] font-mono font-bold tracking-[0.25em] text-white/80 uppercase">
-                System Ready
+                Open to SDE roles · Class of 2027
               </span>
             </div>
           </Reveal>
@@ -508,14 +503,14 @@ export const HeroLanding = () => {
           {/* Role / Title (Larger & Prominent) */}
           <Reveal variant="fadeUp" delay={0.35}>
             <div className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white/95">
-              Full-Stack Engineer &amp; <span className="text-[#c084fc] drop-shadow-[0_0_25px_rgba(192,132,252,0.45)]">AI Enthusiast</span>
+              Full-Stack &amp; <span className="text-[#c084fc] drop-shadow-[0_0_25px_rgba(192,132,252,0.45)]">AI Engineer</span>
             </div>
           </Reveal>
 
           {/* Description (Enhanced Readability & Size) */}
           <Reveal variant="fadeUp" delay={0.45}>
             <p className="text-base sm:text-lg md:text-xl text-white/65 leading-relaxed font-normal max-w-xl lg:max-w-2xl">
-              I build scalable web applications and AI powered solutions that solve real-world problems and create exceptional digital experiences.
+              I build production-ready web apps and the AI inside them, from a payment-recovery pipeline to an AI code reviewer. Final-year CS student, ready to ship with your team.
             </p>
           </Reveal>
 

@@ -1,164 +1,184 @@
 'use client';
 
 import { useState } from 'react';
-import { Typography } from '@/components/ui/Typography';
-import { Section } from '@/components/layout/Section';
-import { Reveal } from '@/components/animations/Reveal';
-import { Magnetic } from '@/components/animations/Magnetic';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { personalInfo } from '@/data/personal';
 import { socials } from '@/data/socials';
 import { useCursorStore } from '@/store/useCursorStore';
-import { Send, MapPin, Mail, Clock } from 'lucide-react';
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+const WA_TEXT = 'Hi Pankaj, I came across your portfolio and would like to talk.';
+
+/** What each profile is for, so a recruiter knows where to click. */
+const SOCIAL_NOTE: Record<string, string> = {
+  GitHub: 'Code for every project',
+  LinkedIn: 'Experience and endorsements',
+  Leetcode: 'Problem solving, daily',
+  Instagram: 'Behind the builds',
+};
+
+const handleOf = (url: string) => url.replace(/\/+$/, '').split('/').pop() ?? url;
+
+/** No form: one tap to email or WhatsApp, and the profiles worth checking. */
 export const Contact = () => {
+  const reduce = useReducedMotion();
   const { setCursorType } = useCursorStore();
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
-  const [isSending, setIsSending] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSending(true);
-    // Simulate send
-    await new Promise(r => setTimeout(r, 1500));
-    setIsSending(false);
-    setFormState({ name: '', email: '', message: '' });
-    alert('Message sent! (Demo — connect your backend for production)');
+  const [copied, setCopied] = useState(false);
+  const hover = {
+    onMouseEnter: () => setCursorType('pointer'),
+    onMouseLeave: () => setCursorType('default'),
   };
 
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${personalInfo.email}`;
+    }
+  };
+
+  const rise = (i: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 28 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, margin: '-60px' },
+          transition: { duration: 0.7, delay: i * 0.08, ease: EASE },
+        };
+
   return (
-    <Section id="contact" className="relative">
-      <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[200px] -z-10" />
+    <section id="contact" className="relative overflow-x-clip bg-[#06060a] px-6 py-24 md:px-12 md:py-36">
+      <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/4 -z-0 size-[600px] rounded-full bg-[var(--accent)]/[0.06] blur-[200px]" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-        {/* Left: Contact Info */}
-        <div className="space-y-8">
-          <Reveal variant="fadeUp">
-            <span className="section-label">Get In Touch</span>
-          </Reveal>
-          <Reveal variant="fadeUp" delay={0.1}>
-            <Typography variant="title" as="h2" className="text-4xl md:text-5xl text-gradient">
-              Let&apos;s Build<br />
-              <span className="text-gradient-accent text-glow">Something Great</span>
-            </Typography>
-          </Reveal>
-          <Reveal variant="fadeUp" delay={0.2}>
-            <Typography className="text-text-secondary text-lg leading-relaxed max-w-md">
-              Available for freelance projects, full-time roles, and creative collaborations. I respond within 24 hours.
-            </Typography>
-          </Reveal>
+      <div className="relative mx-auto max-w-[1200px]">
+        <header className="mb-14 grid gap-6 md:mb-20 lg:grid-cols-12 lg:items-end">
+          <motion.div className="lg:col-span-8" {...rise(0)}>
+            <p className="mb-5 font-[family-name:var(--font-geist-code)] text-[12px] uppercase tracking-[0.28em] text-[#d8b4fe]">
+              Contact
+            </p>
+            <h2 className="type-wide text-[clamp(2.6rem,6.6vw,6rem)] font-extrabold leading-[0.92] tracking-[-0.04em] text-[var(--bone)]">
+              Hiring? Let&apos;s{' '}
+              <span className="font-[family-name:var(--font-serif)] font-normal italic tracking-[-0.02em] text-[#e9d5ff]">talk.</span>
+            </h2>
+          </motion.div>
+          <motion.p className="max-w-[40ch] text-lg leading-relaxed text-[var(--mist)] lg:col-span-4 lg:pb-2" {...rise(1)}>
+            Open to SDE roles for 2027 and internships now. Need a website for your business? Same inbox. I reply within a day.
+          </motion.p>
+        </header>
 
-          {/* Contact Details */}
-          <Reveal variant="fadeUp" delay={0.3}>
-            <div className="space-y-5 pt-4">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
-                  <Mail size={16} className="text-accent" />
-                </div>
-                <div>
-                  <Typography className="text-xs text-text-muted uppercase tracking-widest">Email</Typography>
-                  <Typography className="text-white text-sm font-medium">{personalInfo.email}</Typography>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-accent"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                </div>
-                <div>
-                  <Typography className="text-xs text-text-muted uppercase tracking-widest">WhatsApp</Typography>
-                  <a href="https://wa.me/1234567890?text=Hi,%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" className="text-white text-sm font-medium hover:text-accent transition-colors">Message Me</a>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
-                  <MapPin size={16} className="text-accent" />
-                </div>
-                <div>
-                  <Typography className="text-xs text-text-muted uppercase tracking-widest">Location</Typography>
-                  <Typography className="text-white text-sm font-medium">{personalInfo.location}</Typography>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
-                  <Clock size={16} className="text-accent" />
-                </div>
-                <div>
-                  <Typography className="text-xs text-text-muted uppercase tracking-widest">Availability</Typography>
-                  <Typography className="text-accent text-sm font-medium">Open for opportunities</Typography>
-                </div>
-              </div>
+        {/* Direct lines */}
+        <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+          <motion.div
+            {...rise(0)}
+            className="group relative flex flex-col justify-between gap-10 overflow-hidden rounded-[24px] bg-[var(--bone)] p-7 text-[#100e17] md:p-9"
+          >
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-[#7c3aed]">
+                <Mail size={16} /> Email
+              </span>
+              <span className="font-[family-name:var(--font-geist-code)] text-[11px] uppercase tracking-[0.2em] text-[#100e17]/50">
+                Best for roles
+              </span>
             </div>
-          </Reveal>
-
-          {/* Socials */}
-          <Reveal variant="fadeUp" delay={0.4} width="100%">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 w-full">
-              {socials.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener"
-                  onMouseEnter={() => setCursorType('pointer')}
-                  onMouseLeave={() => setCursorType('default')}
-                  className="h-14 glass-card-hover rounded-xl flex items-center justify-center text-text-muted hover:text-accent text-sm tracking-widest font-bold uppercase transition-colors"
-                >
-                  {social.name}
-                </a>
-              ))}
+            <a
+              href={`mailto:${personalInfo.email}`}
+              {...hover}
+              className="type-wide text-[clamp(1.35rem,2.6vw,2.2rem)] font-extrabold leading-[1.05] tracking-[-0.03em] underline-offset-[6px] hover:underline"
+            >
+              {personalInfo.email.split('@')[0]}
+              <wbr />@{personalInfo.email.split('@')[1]}
+            </a>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={`mailto:${personalInfo.email}`}
+                {...hover}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#100e17] px-5 py-2.5 text-sm font-medium text-[var(--bone)] transition-colors hover:bg-[#7c3aed]"
+              >
+                Write to me <ArrowUpRight size={15} />
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                {...hover}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#100e17]/20 px-5 py-2.5 text-sm font-medium transition-colors hover:border-[#100e17]/60"
+              >
+                {copied ? <Check size={15} /> : <Copy size={15} />}
+                <span aria-live="polite">{copied ? 'Copied' : 'Copy address'}</span>
+              </button>
             </div>
-          </Reveal>
+          </motion.div>
+
+          {personalInfo.whatsapp ? (
+            <motion.a
+              {...rise(1)}
+              href={`https://wa.me/${personalInfo.whatsapp}?text=${encodeURIComponent(WA_TEXT)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              {...hover}
+              className="group relative flex flex-col justify-between gap-10 overflow-hidden rounded-[24px] border border-white/10 bg-[#0d0c12] p-7 text-[var(--bone)] transition-colors hover:border-emerald-400/50 md:p-9"
+            >
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-emerald-400">
+                  <WhatsAppIcon size={18} /> WhatsApp
+                </span>
+                <span className="font-[family-name:var(--font-geist-code)] text-[11px] uppercase tracking-[0.2em] text-[var(--bone)]/45">
+                  Fastest reply
+                </span>
+              </div>
+              <span className="type-wide text-[clamp(1.35rem,2.6vw,2.2rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
+                Message me directly
+              </span>
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-medium text-[#04130c] transition-transform group-hover:-translate-y-0.5">
+                <WhatsAppIcon size={16} /> Open chat <ArrowUpRight size={15} />
+              </span>
+            </motion.a>
+          ) : (
+            <motion.div
+              {...rise(1)}
+              className="flex flex-col justify-between gap-10 rounded-[24px] border border-white/10 bg-[#0d0c12] p-7 text-[var(--bone)] md:p-9"
+            >
+              <span className="font-[family-name:var(--font-geist-code)] text-[11px] uppercase tracking-[0.2em] text-[var(--bone)]/45">
+                Based in {personalInfo.location}
+              </span>
+              <span className="type-wide text-[clamp(1.35rem,2.6vw,2.2rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
+                Open to SDE roles · Class of 2027
+              </span>
+              <span className="text-sm text-[var(--mist)]">Remote, hybrid or on-site.</span>
+            </motion.div>
+          )}
         </div>
 
-        {/* Right: Form */}
-        <Reveal variant="fadeUp" delay={0.2} width="100%" className="w-full max-w-lg lg:ml-auto">
-          <form onSubmit={handleSubmit} className="glass-card-hover animated-border rounded-3xl p-8 md:p-10 space-y-6 w-full">
-            <div className="space-y-2">
-              <label className="text-xs text-text-muted uppercase tracking-widest font-bold">Name</label>
-              <input
-                type="text"
-                required
-                value={formState.name}
-                onChange={(e) => setFormState(s => ({ ...s, name: e.target.value }))}
-                placeholder="Your name"
-                className="w-full bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 text-white text-sm placeholder:text-text-muted/50 focus:outline-none focus:border-accent/50 transition-colors"
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="text-xs text-text-muted uppercase tracking-widest font-bold">Email</label>
-              <input
-                type="email"
-                required
-                value={formState.email}
-                onChange={(e) => setFormState(s => ({ ...s, email: e.target.value }))}
-                placeholder="your@email.com"
-                className="w-full bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 text-white text-sm placeholder:text-text-muted/50 focus:outline-none focus:border-accent/50 transition-colors"
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="text-xs text-text-muted uppercase tracking-widest font-bold">Message</label>
-              <textarea
-                required
-                rows={5}
-                value={formState.message}
-                onChange={(e) => setFormState(s => ({ ...s, message: e.target.value }))}
-                placeholder="Tell me about your project..."
-                className="w-full bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 text-white text-sm placeholder:text-text-muted/50 focus:outline-none focus:border-accent/50 transition-colors resize-none"
-              />
-            </div>
-
-              <button
-                type="submit"
-                disabled={isSending}
-                onMouseEnter={() => setCursorType('pointer')}
-                onMouseLeave={() => setCursorType('default')}
-                className="w-full btn-primary flex items-center justify-center gap-3 disabled:opacity-50"
+        {/* Profiles */}
+        <ul className="mt-14 border-b border-white/[0.08] md:mt-20">
+          {socials.map((s, i) => (
+            <motion.li key={s.name} {...rise(i)} className="border-t border-white/[0.08]">
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...hover}
+                className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:py-8"
               >
-                {isSending ? 'SENDING...' : 'SEND MESSAGE'}
-                <Send size={16} />
-              </button>
-          </form>
-        </Reveal>
+                <span className="type-wide text-[clamp(1.6rem,4vw,3.2rem)] font-extrabold leading-none tracking-[-0.04em] text-[var(--bone)] transition-transform duration-500 group-hover:translate-x-2">
+                  {s.name}
+                </span>
+                <span className="col-start-1 row-start-2 text-sm text-[var(--mist)] md:col-start-2 md:row-start-1 md:text-base">
+                  {SOCIAL_NOTE[s.name] ?? ''}
+                  <span className="ml-2 font-[family-name:var(--font-geist-code)] text-[12px] text-[var(--bone)]/35">@{handleOf(s.url)}</span>
+                </span>
+                <span className="row-span-2 grid size-11 place-items-center rounded-full border border-white/15 text-[var(--bone)] transition-all duration-500 group-hover:rotate-45 group-hover:border-[var(--bone)] group-hover:bg-[var(--bone)] group-hover:text-[#100e17] md:row-span-1 md:size-14">
+                  <ArrowUpRight size={20} />
+                </span>
+              </a>
+            </motion.li>
+          ))}
+        </ul>
       </div>
-    </Section>
+    </section>
   );
 };

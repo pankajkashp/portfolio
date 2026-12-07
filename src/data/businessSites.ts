@@ -17,6 +17,8 @@ export interface BusinessSite {
   liveUrl?: string;
   beforeAfter?: { before: string; after: string };
   finishes?: { label: string; src: string }[];
+  /** Caption above the finishes switcher. */
+  finishesTitle?: string;
 }
 
 const base = '/business/noirgloss';
@@ -47,6 +49,52 @@ export const businessSites: BusinessSite[] = [
       { label: 'Satin PPF', src: `${base}/studio_mate_ppf.webp` },
       { label: 'Colour PPF', src: `${base}/studio_color_ppf.webp` },
       { label: 'Wrap', src: `${base}/studio_wrap.webp` },
+    ],
+  },
+  {
+    id: 'piyush-upadhyay',
+    name: 'Piyush Upadhyay',
+    kind: 'Video editor portfolio · client site',
+    tagline: 'Cut to the feeling.',
+    summary:
+      'A portfolio for a video editor who pitches to agencies and brands abroad. It is built like a vintage film studio: the visitor sees real work in the first ten seconds and can book a project or open WhatsApp in two clicks from anywhere on the page.',
+    features: [
+      'A 3D hero with a film reel and clapperboard that follow the cursor',
+      'Five category doors: each one opens and plays a preview of that kind of work inside',
+      'Selected work in a filterable grid, with a case study for every piece',
+      'An editor-style timeline with a monitor, tracks and a playhead',
+      'Only one video plays at a time, and nothing loads until it is needed, so the page stays fast on phones',
+    ],
+    rebrand:
+      'Projects, services, stats and contact details live in JSON files, so new work goes up without touching code.',
+    stack: ['Next.js', 'React Three Fiber', 'GSAP', 'Lenis', 'Tailwind CSS'],
+    cover: '/business/video-portfolio/cover.jpg',
+    githubUrl: 'https://github.com/pankajkashp/Client_portfolio',
+  },
+  {
+    id: 'mvp-real-estate',
+    name: 'MVP · Most Valuable Property',
+    kind: 'Real estate launch site · template',
+    tagline: 'From the sky, into the flat.',
+    summary:
+      'A launch site for a residential tower, made as a template for builders and property dealers. The scroll works like a camera: it drops out of the clouds to the tower, onto a balcony and through the home. An AI assistant finds homes for the visitor and books the site visit. The project and listings are a demo.',
+    features: [
+      'Scroll-scrubbed camera shots: sky, tower, balcony, then a walk through the home',
+      'The tower splits into its floors as you scroll',
+      'One room in morning, golden-hour and night light, on a time slider',
+      'A floor-by-floor home picker with filters and an EMI estimate',
+      'MVP AI: a chat assistant that finds homes, moves the tower to them and saves leads to Google Sheets',
+    ],
+    rebrand:
+      'Tower, units, prices and builder details live in data files, so a new project goes live without rebuilding the site.',
+    stack: ['Next.js', 'GSAP ScrollTrigger', 'Lenis', 'Tailwind CSS', 'LLM chat (Groq / Gemini)', 'Google Apps Script'],
+    cover: '/business/real-estate/dusk.webp',
+    githubUrl: 'https://github.com/pankajkashp/realestate',
+    finishesTitle: 'The same room, morning to night.',
+    finishes: [
+      { label: 'Morning', src: '/business/real-estate/day.webp' },
+      { label: 'Golden hour', src: '/business/real-estate/dusk.webp' },
+      { label: 'Night', src: '/business/real-estate/night.webp' },
     ],
   },
 ];

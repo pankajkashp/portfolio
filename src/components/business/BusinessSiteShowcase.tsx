@@ -113,7 +113,7 @@ export function BusinessSiteShowcase({ site, index }: { site: BusinessSite; inde
         {site.finishes && current && (
           <div>
             <h3 className="mb-3 font-[family-name:var(--font-sans)] text-sm font-normal tracking-normal text-[#100e17]/60">
-              The studio view: pick a finish.
+              {site.finishesTitle ?? 'The studio view: pick a finish.'}
             </h3>
             <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-black">
               <AnimatePresence initial={false}>
@@ -125,7 +125,7 @@ export function BusinessSiteShowcase({ site, index }: { site: BusinessSite; inde
                   exit={{ opacity: 1 }}
                   transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
                 >
-                  <Image src={current.src} alt={`Car with ${current.label}`} fill sizes="(max-width: 1024px) 100vw, 760px" className="object-cover" />
+                  <Image src={current.src} alt={`${site.name}: ${current.label}`} fill sizes="(max-width: 1024px) 100vw, 760px" className="object-cover" />
                 </motion.div>
               </AnimatePresence>
             </div>
