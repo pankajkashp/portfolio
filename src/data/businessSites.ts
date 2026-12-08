@@ -40,8 +40,9 @@ export const businessSites: BusinessSite[] = [
     ],
     rebrand: 'Name, copy, photos and contact details live in one file, so it can carry your studio’s brand in a day.',
     stack: ['Next.js', 'GSAP ScrollTrigger', 'Lenis', 'Tailwind CSS'],
-    cover: `${base}/cover.jpg`,
+    cover: `${base}/cover-live.jpg`,
     githubUrl: 'https://github.com/pankajkashp/Car_Detailer',
+    liveUrl: 'https://noirgloss.vercel.app/',
     beforeAfter: { before: `${base}/before.webp`, after: `${base}/after.webp` },
     finishes: [
       { label: 'Gloss PPF', src: `${base}/studio_ppf.webp` },
@@ -88,13 +89,33 @@ export const businessSites: BusinessSite[] = [
     rebrand:
       'Tower, units, prices and builder details live in data files, so a new project goes live without rebuilding the site.',
     stack: ['Next.js', 'GSAP ScrollTrigger', 'Lenis', 'Tailwind CSS', 'LLM chat (Groq / Gemini)', 'Google Apps Script'],
-    cover: '/business/real-estate/dusk.webp',
+    cover: '/business/real-estate/cover-live.jpg',
     githubUrl: 'https://github.com/pankajkashp/realestate',
+    liveUrl: 'https://mvpproperties.vercel.app/',
     finishesTitle: 'The same room, morning to night.',
     finishes: [
       { label: 'Morning', src: '/business/real-estate/day.webp' },
       { label: 'Golden hour', src: '/business/real-estate/dusk.webp' },
       { label: 'Night', src: '/business/real-estate/night.webp' },
     ],
+  },
+  {
+    id: 'velvet-cocktail',
+    name: 'Velvet',
+    kind: 'Cocktail bar site',
+    tagline: 'Sip the spirit of summer.',
+    summary:
+      'A one-page site for a cocktail bar. Drink menus online are usually a plain list, but a bar sells a mood, so here the menu unfolds as you scroll: headlines split and slide in, the glass and garnish move with the page, and every drink gets its own moment.',
+    features: [
+      'Scroll-linked GSAP timelines that reveal the bar section by section',
+      'Split-text headlines that animate letter by letter',
+      'A cocktail menu that switches drinks with a smooth slide',
+      'Layouts tuned for phones, tablets and desktops',
+    ],
+    rebrand: 'Drinks, prices and copy live in one data file, so it can carry another bar’s menu and name quickly.',
+    stack: ['React', 'Vite', 'GSAP', 'ScrollTrigger', 'SplitText', 'Tailwind CSS'],
+    cover: '/business/cocktail/cover.jpg',
+    githubUrl: 'https://github.com/pankajkashp/cocktail',
+    liveUrl: 'https://thecocktail.vercel.app/',
   },
 ];

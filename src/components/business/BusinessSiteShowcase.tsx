@@ -33,16 +33,37 @@ export function BusinessSiteShowcase({ site, index }: { site: BusinessSite; inde
           </div>
           <p className="text-xl text-[#100e17]/75 md:pb-2 md:text-2xl">{site.tagline}</p>
         </div>
-        <div className="group relative aspect-[1200/630] overflow-hidden rounded-[20px] bg-black shadow-[0_50px_100px_-40px_rgba(16,14,23,0.6)]">
-          <Image
-            src={site.cover}
-            alt={`${site.name} website`}
-            fill
-            priority={index === 0}
-            sizes="(max-width: 1400px) 100vw, 1320px"
-            className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-          />
-        </div>
+        {(() => {
+          const cover = (
+            <Image
+              src={site.cover}
+              alt={`${site.name} website`}
+              fill
+              priority={index === 0}
+              sizes="(max-width: 1400px) 100vw, 1320px"
+              className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+            />
+          );
+          const frame =
+            'group relative block aspect-[1200/630] overflow-hidden rounded-[20px] bg-black shadow-[0_50px_100px_-40px_rgba(16,14,23,0.6)]';
+          return site.liveUrl ? (
+            <a
+              href={site.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open the ${site.name} live site`}
+              className={cn(frame, 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] focus-visible:ring-offset-4')}
+            >
+              {cover}
+              <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-[14px] font-medium text-[#100e17] shadow-lg backdrop-blur transition-all duration-300 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+                Visit live site
+                <ArrowUpRight size={16} />
+              </span>
+            </a>
+          ) : (
+            <div className={frame}>{cover}</div>
+          );
+        })()}
       </motion.div>
 
       {/* What it does */}

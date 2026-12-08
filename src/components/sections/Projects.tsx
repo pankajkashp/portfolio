@@ -67,11 +67,11 @@ function StackCard({
         style={{ scale: reduce ? 1 : scale, top: `calc(-4vh + ${index * CARD_OFFSET}px)` }}
         className="group relative grid h-[min(80svh,660px)] w-full max-w-[1320px] origin-top overflow-hidden rounded-[28px] border border-white/[0.09] bg-[#0c0b12] shadow-[0_-30px_80px_-30px_rgba(0,0,0,0.9)] lg:grid-cols-12"
       >
-        {/* Photo side */}
+        {/* Photo side: opens the live site when there is one, otherwise the case study */}
         <button
           type="button"
-          onClick={onOpen}
-          aria-label={`Open the ${project.title} case study`}
+          onClick={() => (project.liveUrl ? window.open(project.liveUrl, '_blank', 'noopener,noreferrer') : onOpen())}
+          aria-label={project.liveUrl ? `Open the ${project.title} live site` : `Open the ${project.title} case study`}
           className="relative h-[30svh] overflow-hidden border-b border-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] lg:col-span-7 lg:h-auto lg:border-b-0 lg:border-r"
           {...hover}
         >

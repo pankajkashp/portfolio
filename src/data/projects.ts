@@ -99,24 +99,6 @@ export const projects: Project[] = [
     liveUrl: 'https://smartkirana.vercel.app',
   },
   {
-    id: '5',
-    title: 'Cocktail',
-    kind: 'Motion design',
-    description: 'A cocktail bar site where the menu unfolds as you scroll.',
-    problem: 'Drink menus online are usually a plain list. A bar sells a mood, and the site should too.',
-    solution:
-      'A single-page experience driven by GSAP ScrollTrigger and SplitText, with layouts that adapt across screen sizes.',
-    flow: ['Scroll', 'Reveal', 'Pour', 'Menu'],
-    highlights: [
-      'Scroll-linked GSAP timelines and split-text headlines',
-      'Responsive layouts tuned per breakpoint with react-responsive',
-    ],
-    thumbnail: '/projects/cocktail.png',
-    technologies: ['React', 'Vite', 'GSAP', 'ScrollTrigger', 'SplitText', 'Tailwind CSS'],
-    githubUrl: 'https://github.com/pankajkashp/cocktail.git',
-    liveUrl: '',
-  },
-  {
     id: '6',
     title: 'FocusZen',
     kind: 'Productivity',
