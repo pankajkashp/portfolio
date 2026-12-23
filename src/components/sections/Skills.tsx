@@ -2,9 +2,10 @@
 
 import { useRef, useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { Section } from '@/components/layout/Section';
-import { coreSkillIds, stackGroups, stackProjects, stackSkills, type StackSkill } from '@/data/stack';
+import { SkillPit } from '@/components/sections/SkillPit';
+import { stackGroups, stackProjects, stackSkills } from '@/data/stack';
 import type { StackFocus } from '@/components/three/StackGraph';
 import { cn } from '@/lib/utils';
 
@@ -68,8 +69,9 @@ function joinNames(names: string[]) {
 
 function Readout({ focus, hovered }: { focus: StackFocus; hovered: string | null }) {
   const skill = stackSkills.find((s) => s.id === hovered);
-  let title = 'Hover a tool to see where I’ve used it.';
-  let body: string | null = 'Lines connect each tool to the projects in the middle. Drag the map to turn it.';
+  const reduced = useReducedMotion();
+  let title = reduced ? 'Everything I work with.' : 'Pick up a skill and throw it.';
+  let body: string | null = 'Touch any one to see where I’ve used it. The bright ones are my core skills.';
   let list: string[] = [];
 
   if (skill) {
@@ -89,7 +91,7 @@ function Readout({ focus, hovered }: { focus: StackFocus; hovered: string | null
   }
 
   return (
-    <div aria-live="polite" className="min-h-[148px] rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+    <div aria-live="polite" className="max-w-[62ch]">
       <p className="type-wide font-[family-name:var(--font-display)] text-lg font-bold tracking-[-0.01em] text-[var(--bone)]">
         {title}
       </p>
@@ -154,7 +156,6 @@ export const Skills = () => {
   const near = useInView(stageRef, { once: true, margin: '600px 0px' });
   const visible = useInView(stageRef, { amount: 0.05 });
   const showGraph = mode === 'graph' && desktop;
-  const core = coreSkillIds.map((id) => stackSkills.find((s) => s.id === id)).filter((s): s is StackSkill => Boolean(s));
 
   const toggle = (next: NonNullable<StackFocus>) =>
     setFocus((cur) => (cur?.kind === next.kind && cur.id === next.id ? null : next));
@@ -249,49 +250,10 @@ export const Skills = () => {
             </div>
           </div>
 
-          {/* Under the map: the skills that matter most, readable at a glance, plus what the hover means */}
-          <div className="order-first grid min-w-0 gap-8 lg:order-none lg:grid-cols-12 lg:items-start lg:gap-10">
-            <div className={showGraph ? 'lg:col-span-8' : 'lg:col-span-12'}>
-              <h3 className={label}>What I use most</h3>
-              <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-4">
-                {core.map((s) => {
-                  const active = hovered === s.id;
-                  return (
-                    <li key={s.id}>
-                      <button
-                        type="button"
-                        aria-pressed={active}
-                        onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(s.id)}
-                        onPointerLeave={(e) => e.pointerType === 'mouse' && setHovered(null)}
-                        onFocus={() => setHovered(s.id)}
-                        onBlur={() => setHovered(null)}
-                        onClick={() => setHovered((cur) => (cur === s.id ? null : s.id))}
-                        className="group flex w-full flex-col items-start gap-0.5 border-b border-white/[0.08] py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] lg:py-4"
-                      >
-                        <span
-                          className={cn(
-                            'type-wide font-[family-name:var(--font-display)] text-lg font-bold leading-tight tracking-[-0.015em] transition-colors duration-300 lg:text-[1.45rem]',
-                            active ? 'text-[#d8b4fe]' : 'text-[var(--bone)] group-hover:text-[#d8b4fe]'
-                          )}
-                        >
-                          {s.name}
-                        </span>
-                        <span className="shrink-0 text-[13px] tabular-nums text-[var(--mist)]">
-                          {s.usedIn.length} {s.usedIn.length === 1 ? 'project' : 'projects'}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            {showGraph && (
-              <div className="lg:col-span-4 lg:pt-8">
-                <Readout focus={focus} hovered={hovered} />
-              </div>
-            )}
-          </div>
+          {/* Under the map: every skill as a pill that drops in, plus what the current one means */}
+          <SkillPit focus={focus} hovered={hovered} onHover={setHovered}>
+            <Readout focus={focus} hovered={hovered} />
+          </SkillPit>
         </div>
       </div>
     </Section>

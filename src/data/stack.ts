@@ -98,14 +98,18 @@ export const stackSkills: StackSkill[] = raw.map((s) => {
 
 export const stackProjects = projects.map((p) => ({ id: p.id, title: p.title }));
 
-/** The skills I lean on most — shown beside the map so they can be scanned at a glance. */
+/** The skills I lean on most — shown larger and brighter in the skill container. */
 export const coreSkillIds = [
   'react',
   'next-js',
   'typescript',
+  'javascript',
+  'tailwind-css',
   'node-js',
+  'express',
+  'mongodb',
+  'postgresql',
   'python',
   'fastapi',
-  'postgresql',
   'machine-learning',
 ];
