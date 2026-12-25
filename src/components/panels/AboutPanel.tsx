@@ -17,7 +17,7 @@ export const AboutPanel = () => {
         >
           <div className="aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-white/10 relative">
             <Image
-              src="/pankaj.png"
+              src="/pankaj.webp"
               alt={personalInfo.fullName}
               fill
               className="object-cover object-bottom transition-transform duration-700 group-hover:scale-110"

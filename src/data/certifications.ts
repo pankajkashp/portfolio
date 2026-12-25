@@ -11,12 +11,11 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
-    title: 'AWS Certified Cloud Practitioner',
+    title: 'AWS AI Practitioner Essentials',
     issuer: 'Amazon Web Services',
     year: '2024',
-    description: 'Core AWS services, security, pricing and architecture basics: what it takes to run an app on the cloud responsibly.',
-    id: 'AWS-CCP-24',
-    verificationUrl: 'https://aws.amazon.com/verification'
+    description: 'AI and machine learning fundamentals on AWS: generative AI, foundation models and using them responsibly.',
+    id: 'AWS-AIP-24',
   },
   {
     title: 'Palo Alto Networks Cybersecurity Foundation',

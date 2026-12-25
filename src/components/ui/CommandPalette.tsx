@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Typography } from '@/components/ui/Typography';
 import { navigationLinks } from '@/data/navigation';
+import { personalInfo } from '@/data/personal';
 import { projects } from '@/data/projects';
 import { Search, ArrowRight, X } from 'lucide-react';
 
@@ -20,7 +21,7 @@ export const CommandPalette = ({ isOpen, onClose }: CommandPaletteProps) => {
   const allItems = [
     ...navigationLinks.map(n => ({ type: 'nav', label: n.name, action: n.href })),
     ...projects.map(p => ({ type: 'project', label: p.title, action: `#project-${p.id}` })),
-    { type: 'action', label: 'Download Resume', action: '/resume.pdf' },
+    { type: 'action', label: 'Download Resume', action: personalInfo.resumeUrl },
     { type: 'action', label: 'Toggle Theme', action: 'theme' },
   ];
 

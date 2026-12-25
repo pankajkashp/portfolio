@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, GitBranch } from 'lucide-react';
+import { ArrowUpRight, GitBranch } from 'lucide-react';
 import type { BusinessSite } from '@/data/businessSites';
 import { BeforeAfter } from './BeforeAfter';
 import { cn } from '@/lib/utils';
@@ -14,6 +14,7 @@ const INK = '#100e17';
 export function BusinessSiteShowcase({ site, index }: { site: BusinessSite; index: number }) {
   const [finish, setFinish] = useState(0);
   const current = site.finishes?.[finish];
+  const hasDemo = Boolean(site.beforeAfter || site.finishes);
 
   return (
     <article id={site.id} className="grid gap-10 border-t border-[#100e17]/10 pt-12 md:pt-16 lg:grid-cols-12 lg:gap-12">
@@ -67,25 +68,8 @@ export function BusinessSiteShowcase({ site, index }: { site: BusinessSite; inde
       </motion.div>
 
       {/* What it does */}
-      <div className="flex flex-col gap-7 lg:col-span-5">
+      <div className={cn('flex flex-col gap-7', hasDemo ? 'lg:col-span-5' : 'max-w-[72ch] lg:col-span-12')}>
         <p className="text-[17px] leading-relaxed text-[#100e17]/80">{site.summary}</p>
-        <div>
-          <h3 className="mb-3 font-[family-name:var(--font-sans)] text-sm font-normal tracking-normal text-[#100e17]/60">What the site does</h3>
-          <ul className="grid gap-3">
-            {site.features.map((f) => (
-              <li key={f} className="flex gap-3 text-[16px] leading-snug text-[#100e17]/85">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#7c3aed] text-white">
-                  <Check size={12} strokeWidth={3} />
-                </span>
-                {f}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="rounded-2xl bg-[#100e17]/[0.04] p-4 text-[15px] leading-relaxed text-[#100e17]/80">
-          <span className="font-medium text-[#100e17]">Made to re-brand. </span>
-          {site.rebrand}
-        </p>
         <ul className="flex flex-wrap gap-1.5" aria-label="Built with">
           {site.stack.map((t) => (
             <li key={t} className="rounded-md border border-[#100e17]/15 px-2.5 py-1 text-[13px] text-[#100e17]/75">
@@ -121,7 +105,7 @@ export function BusinessSiteShowcase({ site, index }: { site: BusinessSite; inde
       </div>
 
       {/* Try parts of it */}
-      <div className="flex flex-col gap-8 lg:col-span-7">
+      <div className={cn('flex flex-col gap-8 lg:col-span-7', !hasDemo && 'hidden')}>
         {site.beforeAfter && (
           <div>
             <h3 className="mb-3 font-[family-name:var(--font-sans)] text-sm font-normal tracking-normal text-[#100e17]/60">

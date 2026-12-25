@@ -17,7 +17,7 @@ const DOORS: { id: Category; label: string; blurb: string; light: string }[] = [
   {
     id: 'freelance',
     label: 'Client websites',
-    blurb: 'Sites built for real businesses',
+    blurb: 'Business sites and brand concepts',
     light: 'radial-gradient(60% 75% at 50% 50%, #ddd8d0 0%, #857f74 26%, #2e2b27 56%, #0b0a09 100%)',
   },
 ];
@@ -41,7 +41,7 @@ export function CategoryDoors({
   onPick,
   contentRef,
 }: {
-  active: Category | null;
+  active: Category;
   counts: Record<Category, number>;
   onPick: (c: Category) => void;
   contentRef: RefObject<HTMLDivElement | null>;
@@ -54,7 +54,7 @@ export function CategoryDoors({
   const scrollToContent = (immediate: boolean) => {
     const el = contentRef.current;
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: -90, immediate, duration: immediate ? 0 : 1.1 });
+    if (lenis) lenis.scrollTo(el, { offset: -90, immediate, force: true, duration: immediate ? 0 : 1.1 });
     else el.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth' });
   };
 
@@ -79,7 +79,7 @@ export function CategoryDoors({
 
   return (
     <>
-      <div role="tablist" aria-label="Project category" className="mx-auto grid max-w-[920px] grid-cols-2 gap-5 md:gap-14">
+      <div role="tablist" aria-label="Project category" className="mx-auto grid max-w-[760px] grid-cols-2 gap-5 md:gap-14">
         {DOORS.map((door) => {
           const isActive = active === door.id;
           const isHover = hover === door.id;
@@ -102,7 +102,7 @@ export function CategoryDoors({
               {/* Door frame: tall, arched, thick jamb */}
               <span
                 className={cn(
-                  'relative block h-[300px] w-full max-w-[340px] overflow-hidden rounded-b-[6px] rounded-t-[999px] border-[5px] bg-[#05040a] transition-colors duration-500 group-focus-visible:ring-2 group-focus-visible:ring-[var(--accent)] group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-[#06060a] md:h-[clamp(420px,62vh,580px)] md:border-[8px]',
+                  'relative block h-[210px] w-full max-w-[250px] overflow-hidden rounded-b-[6px] rounded-t-[999px] border-[5px] bg-[#05040a] transition-colors duration-500 group-focus-visible:ring-2 group-focus-visible:ring-[var(--accent)] group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-[#06060a] md:h-[clamp(280px,38vh,360px)] md:border-[8px]',
                   isActive ? 'border-[#2a2636]' : 'border-[#1a1823] group-hover:border-[#25212f]'
                 )}
                 style={{ perspective: '1600px' }}
@@ -174,12 +174,12 @@ export function CategoryDoors({
               {/* Label under the door */}
               <span className="mt-4 block text-[13px] text-[var(--mist)] md:text-sm">{door.blurb}</span>
               <span className="mt-1.5 flex items-center gap-2.5">
-                <span className="type-wide text-[clamp(1.15rem,2.4vw,2.2rem)] font-extrabold leading-none tracking-[-0.03em] text-[var(--bone)]">
+                <span className="type-wide text-[clamp(1.15rem,1.9vw,1.6rem)] font-extrabold leading-none tracking-[-0.03em] text-[var(--bone)]">
                   {door.label}
                 </span>
                 <span
                   className={cn(
-                    'grid min-w-7 shrink-0 place-items-center rounded-full px-2 py-0.5 text-[13px] font-semibold tabular-nums transition-colors md:min-w-9 md:text-base',
+                    'grid min-w-7 shrink-0 place-items-center rounded-full px-2 py-0.5 text-[13px] font-semibold tabular-nums transition-colors md:min-w-8 md:text-sm',
                     isActive ? 'bg-[var(--bone)] text-[#100e17]' : 'bg-white/10 text-[var(--bone)]'
                   )}
                 >

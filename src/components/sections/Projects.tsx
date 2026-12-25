@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLenis } from '@studio-freight/react-lenis';
 import Image from 'next/image';
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
@@ -72,7 +72,7 @@ function StackCard({
           type="button"
           onClick={() => (project.liveUrl ? window.open(project.liveUrl, '_blank', 'noopener,noreferrer') : onOpen())}
           aria-label={project.liveUrl ? `Open the ${project.title} live site` : `Open the ${project.title} case study`}
-          className="relative h-[30svh] overflow-hidden border-b border-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] lg:col-span-7 lg:h-auto lg:border-b-0 lg:border-r"
+          className="relative h-[max(96px,min(30svh,280px,80svh-400px))] overflow-hidden border-b border-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] lg:col-span-7 lg:h-auto lg:border-b-0 lg:border-r"
           {...hover}
         >
           <motion.div className="absolute inset-0" style={reduce ? undefined : { scale: imgScale }}>
@@ -111,6 +111,14 @@ function StackCard({
           <p className="hidden text-[15px] leading-relaxed text-[var(--bone)]/65 lg:line-clamp-4 lg:[display:-webkit-box]">
             {project.problem}
           </p>
+
+          {project.proof && (
+            <ul className="flex flex-col gap-1 text-[13px] leading-snug text-[#d8b4fe] md:text-sm" aria-label="Measured results">
+              {project.proof.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          )}
 
           <ol className="hidden flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[var(--mist)] md:flex" aria-label="How it works">
             {project.flow.map((step, i) => (
@@ -199,43 +207,25 @@ function ProjectStack({ onOpen }: { onOpen: (id: string) => void }) {
 export const Projects = () => {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const selectedProject = projects.find((p) => p.id === selectedProjectId) ?? null;
-  // Both doors start shut; nothing shows until one is opened.
-  const [category, setCategory] = useState<Category | null>(null);
+  // Engineering projects show straight away, so nobody scrolls past without seeing work; the doors switch category.
+  const [category, setCategory] = useState<Category>('personal');
   const contentRef = useRef<HTMLDivElement>(null);
   const doorsRef = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
 
-  // Opening a door adds a history entry, so the browser's Back button walks you back out to the doors.
-  const open = (c: Category) => {
-    if (history.state?.door) history.replaceState({ ...history.state, door: c }, '');
-    else history.pushState({ ...history.state, door: c }, '');
+  const scrollTo = (el: HTMLElement | null, offset: number) => {
+    if (!el) return;
+    if (lenis) lenis.scrollTo(el, { offset, duration: 1 });
+    else el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // Jump first, then swap: the two lists differ in height, so scrolling after the swap would aim from a stale position.
+  const switchTo = (c: Category) => {
+    const el = contentRef.current;
+    if (el && lenis) lenis.scrollTo(el, { offset: -90, immediate: true, force: true });
+    else el?.scrollIntoView({ behavior: 'auto' });
     setCategory(c);
   };
-
-  const closeDoors = useCallback(() => {
-    const el = doorsRef.current;
-    if (!el) return setCategory(null);
-    if (lenis) lenis.scrollTo(el, { offset: -120, duration: 1, onComplete: () => setCategory(null) });
-    else {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      window.setTimeout(() => setCategory(null), 700);
-    }
-  }, [lenis]);
-
-  const back = () => {
-    if (history.state?.door) history.back();
-    else closeDoors();
-  };
-
-  useEffect(() => {
-    const onPop = (e: PopStateEvent) => {
-      const door = (e.state?.door ?? null) as Category | null;
-      if (door) setCategory(door);
-      else closeDoors();
-    };
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
-  }, [closeDoors]);
 
   const other: Category = category === 'freelance' ? 'personal' : 'freelance';
   const otherLabel = other === 'personal' ? 'Engineering projects' : 'Client websites';
@@ -243,7 +233,7 @@ export const Projects = () => {
     <div className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-3 px-6 md:px-12">
       <button
         type="button"
-        onClick={back}
+        onClick={() => scrollTo(doorsRef.current, -120)}
         className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[15px] text-[var(--bone)] transition-colors hover:border-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
       >
         <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5" />
@@ -251,7 +241,7 @@ export const Projects = () => {
       </button>
       <button
         type="button"
-        onClick={() => open(other)}
+        onClick={() => switchTo(other)}
         className="group inline-flex items-center gap-2 rounded-full px-3 py-2 text-[15px] text-[var(--mist)] transition-colors hover:text-[var(--bone)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
       >
         See {otherLabel.toLowerCase()} instead
@@ -281,34 +271,26 @@ export const Projects = () => {
           </p>
         </header>
 
-        <div ref={doorsRef}>
+        <div ref={doorsRef} className="scroll-mt-28">
           <CategoryDoors
             active={category}
             counts={{ personal: projects.length, freelance: businessSites.length }}
-            onPick={open}
+            onPick={setCategory}
             contentRef={contentRef}
           />
         </div>
-        {!category && (
-          <p className="mt-10 text-center font-[family-name:var(--font-geist-code)] text-[12px] uppercase tracking-[0.28em] text-[var(--mist)]">
-            Pick a door to step inside
-          </p>
-        )}
       </div>
 
-      <div ref={contentRef} className={cn('scroll-mt-24', category ? 'pb-20 pt-10 md:pb-32 md:pt-14' : 'pb-16 md:pb-24')}>
-        {category && backBar}
+      <div ref={contentRef} className="scroll-mt-24 pb-20 pt-6 md:pb-32 md:pt-8">
         {category === 'personal' && (
-          <div className="pt-4">
-            <ProjectStack onOpen={setSelectedProjectId} />
-          </div>
+          <ProjectStack onOpen={setSelectedProjectId} />
         )}
         {category === 'freelance' && (
           <div className="mx-auto mt-10 w-full max-w-[1320px] px-6 md:px-12">
             <BusinessWork />
           </div>
         )}
-        {category && <div className="mt-12">{backBar}</div>}
+        <div className="mt-12">{backBar}</div>
       </div>
 
       <ProjectModal project={selectedProject} isOpen={Boolean(selectedProject)} onClose={() => setSelectedProjectId(null)} />

@@ -23,11 +23,5 @@ export const education: Education[] = [
     institution: 'Guru Nanak Dev University',
     year: '2023',
     description: 'Foundations in computer applications, programming basics and internet technologies.',
-  },
-  {
-    degree: 'Class 10',
-    institution: 'DAV High School, Batala, Punjab',
-    year: '2020',
-    description: 'Completed with 89%, with a strong base in mathematics and science.',
   }
 ];

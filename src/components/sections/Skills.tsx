@@ -194,8 +194,8 @@ export const Skills = () => {
             My stack, mapped to real work.
           </h2>
           <p className="max-w-[42ch] text-lg leading-relaxed text-[var(--mist)] lg:col-span-4 lg:pb-2">
-            {stackSkills.length} tools across {stackGroups.length} layers, each one tied to a project it shipped in. Pick
-            a project to see exactly what it runs on.
+            {stackSkills.length} tools across {stackGroups.length} layers. Pick a project to see exactly what it
+            runs on.
           </p>
         </header>
 

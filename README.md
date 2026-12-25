@@ -92,7 +92,6 @@ No form. One tap to email (or copy the address), one tap to a WhatsApp chat with
 | 3D and canvas | three.js, React Three Fiber (skills map), raw WebGL (dot portrait), Canvas 2D (preloader, blueprint) |
 | State | Zustand |
 | Email API | Resend (`/api/send`) |
-| Data | Prisma schema (admin) |
 
 ## Run it locally
 
@@ -133,7 +132,7 @@ Images go in `public/` (`public/projects/` for project screenshots, `public/busi
 
 ```text
 src/
-├── app/            # Pages (/, /business, /admin) and API routes
+├── app/            # Pages (/, /business) and API routes
 ├── components/
 │   ├── layout/     # Navbar, preloader, code glyph
 │   ├── sections/   # Hero, About, Skills, Projects, doors, Certifications, Education, Contact

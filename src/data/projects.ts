@@ -13,6 +13,8 @@ export interface Project {
   flow: string[];
   /** Concrete things the project does — no invented metrics. */
   highlights: string[];
+  /** Optional measured results, shown on the card. Only numbers that were actually tested. */
+  proof?: string[];
   /** Optional honest status, e.g. work in progress. */
   status?: string;
   thumbnail: string;
@@ -39,7 +41,10 @@ export const projects: Project[] = [
       'A scikit-learn model scores unclear failures; 65% or higher retries, the rest go to review',
       'Only payments confirmed by Razorpay webhooks count as recovered',
       'Live dashboard updates over server-sent events',
+      'Tuned for recall: 91.3% recall and 71.6% accuracy on 5,000 synthetic payment records',
+      'Webhook intake load-tested with 100 concurrent requests, all successful',
     ],
+    proof: ['91.3% recall on 5,000 synthetic payments', '100 concurrent webhooks, 100% handled'],
     thumbnail: '/projects/recoverai.png',
     technologies: [
       'Next.js',
@@ -74,7 +79,7 @@ export const projects: Project[] = [
       'Leaves correct code alone instead of inventing a rewrite',
     ],
     thumbnail: '/projects/code.png',
-    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini API', 'Node.js', 'Supabase', 'Framer Motion'],
+    technologies: ['React', 'Node.js', 'Express', 'Gemini API', 'JavaScript', 'Supabase', 'GSAP', 'Vite'],
     githubUrl: 'https://github.com/pankajkashp/CodeReview',
     liveUrl: 'https://codesage.tech',
   },

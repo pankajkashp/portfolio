@@ -114,7 +114,7 @@ export const Certifications = () => {
             </h2>
           </div>
           <p className="max-w-[40ch] text-lg leading-relaxed text-[var(--mist)] lg:col-span-4 lg:pb-2">
-            Cloud and security fundamentals, plus hands-on build sessions. Each pass opens the certificate itself.
+            AI on AWS and security fundamentals, plus hands-on build sessions.
           </p>
         </header>
 

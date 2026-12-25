@@ -53,6 +53,24 @@ export const businessSites: BusinessSite[] = [
     ],
   },
   {
+    id: 'khaak',
+    name: 'KHAAK',
+    kind: 'Sneaker brand · concept',
+    tagline: 'Built in dust. Tested in rain.',
+    summary:
+      'A launch site for a made-up Indian sneaker brand, built as a design and motion study. Scroll walks you down a rainy lane into the store, a sneaker forms out of 60,000 dust points, and each colour re-themes the whole page.',
+    features: [
+      'A scroll-driven walk from a rainy street into the store',
+      'A sneaker made of dust that the cursor blows apart',
+      'Four colourways that re-theme the whole page',
+      'A drag-to-compare rain test and a design-sketch lens',
+    ],
+    rebrand: 'Copy, numbers and themes live in config files, so it can carry another product launch.',
+    stack: ['Next.js', 'React Three Fiber', 'GSAP ScrollTrigger', 'Lenis', 'matter-js', 'Tailwind CSS'],
+    cover: '/business/khaak/cover.jpg',
+    githubUrl: 'https://github.com/pankajkashp/khaak',
+  },
+  {
     id: 'piyush-upadhyay',
     name: 'Piyush Upadhyay',
     kind: 'Video editor portfolio · client site',

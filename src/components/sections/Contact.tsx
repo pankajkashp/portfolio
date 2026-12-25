@@ -62,8 +62,8 @@ export const Contact = () => {
               Contact
             </p>
             <h2 className="type-wide text-[clamp(2.6rem,6.6vw,6rem)] font-extrabold leading-[0.92] tracking-[-0.04em] text-[var(--bone)]">
-              Hiring? Let&apos;s{' '}
-              <span className="font-[family-name:var(--font-serif)] font-normal italic tracking-[-0.02em] text-[#e9d5ff]">talk.</span>
+              Let&apos;s work{' '}
+              <span className="font-[family-name:var(--font-serif)] font-normal italic tracking-[-0.02em] text-[#e9d5ff]">together.</span>
             </h2>
           </motion.div>
           <motion.p className="max-w-[40ch] text-lg leading-relaxed text-[var(--mist)] lg:col-span-4 lg:pb-2" {...rise(1)}>

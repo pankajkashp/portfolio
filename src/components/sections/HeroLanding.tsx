@@ -2,9 +2,11 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { cn } from '@/lib/utils';
 import { personalInfo } from '@/data/personal';
+import Link from 'next/link';
 import { useCursorStore } from '@/store/useCursorStore';
-import { Send, Download, Terminal, FolderTree, Activity, Mail } from 'lucide-react';
+import { ArrowRight, Send, Download, Terminal, FolderTree, Activity, Mail } from 'lucide-react';
 import { LinkedinIcon } from '@/components/icons/LinkedinIcon';
 import { GithubIcon } from '@/components/icons/GithubIcon';
 import { portfolioLinks } from '@/data/socials';
@@ -105,16 +107,17 @@ const LeetCodeIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const MD = '(min-width: 768px)';
-/** True from the md breakpoint up. Server render assumes desktop. */
+// Tablets have no room beside the text in either orientation, so they get the phone layout with the portrait underneath.
+const WIDE = '(min-width: 1280px) and (min-aspect-ratio: 1/1)';
+/** True when the portrait fits next to the text. Server render assumes it does. */
 function useIsDesktop() {
   return useSyncExternalStore(
     (cb) => {
-      const m = window.matchMedia(MD);
+      const m = window.matchMedia(WIDE);
       m.addEventListener('change', cb);
       return () => m.removeEventListener('change', cb);
     },
-    () => window.matchMedia(MD).matches,
+    () => window.matchMedia(WIDE).matches,
     () => true
   );
 }
@@ -203,7 +206,7 @@ export const HeroLanding = () => {
       </div>
 
       {/* ─── 3D DEVELOPER WORKSPACE BACKGROUND PANELS (Moved Right Behind Character) ─── */}
-      <div className="absolute inset-0 pointer-events-none z-[5] hidden md:block">
+      <div className={cn('absolute inset-0 pointer-events-none z-[5]', !isDesktop && 'hidden')}>
         {/* Main Center Code Window (developer.ts) */}
         <motion.div
           animate={!prefersReducedMotion ? { y: [-6, 6, -6], rotateZ: [-0.5, 0.5, -0.5] } : undefined}
@@ -405,7 +408,7 @@ export const HeroLanding = () => {
       )}
 
       {/* ─── FLOATING TECHNOLOGY ICONS (Moved Right Framing Character) ─── */}
-      <div className="absolute inset-0 pointer-events-none z-20 hidden md:block">
+      <div className={cn('absolute inset-0 pointer-events-none z-20', !isDesktop && 'hidden')}>
         {/* 1. React (Upper Left of Character) */}
         <motion.div
           className="absolute top-[16%] right-[41%] lg:right-[43%] xl:right-[44%]"
@@ -527,7 +530,7 @@ export const HeroLanding = () => {
           {/* Description (Enhanced Readability & Size) */}
           <Reveal variant="fadeUp" delay={0.45}>
             <p className="text-base sm:text-lg md:text-xl text-white/65 leading-relaxed font-normal max-w-xl lg:max-w-2xl">
-              I build production-ready web apps and the AI inside them, from a payment-recovery pipeline to an AI code reviewer. Final-year CS student, ready to ship with your team.
+              I build production-ready web apps and the AI inside them, from a payment-recovery pipeline to an AI code reviewer. Final-year CS student and 1st-place winner of a 24-hour hackathon with 50+ teams.
             </p>
           </Reveal>
 
@@ -560,11 +563,27 @@ export const HeroLanding = () => {
                 <Download size={16} className="group-hover:translate-y-0.5 transition-transform duration-300 text-white/70 group-hover:text-white" />
               </a>
             </div>
+
+            {/* The other audience: business owners who need a site */}
+            <Link
+              href="/business"
+              onMouseEnter={() => setCursorType('pointer')}
+              onMouseLeave={() => setCursorType('default')}
+              className="group mt-5 inline-block text-[15px] text-white/65 transition-colors hover:text-white md:text-base"
+            >
+              <span>
+                Need a website for your business?{' '}
+                <span className="font-medium text-[#d8b4fe] underline decoration-[#d8b4fe]/40 underline-offset-4 group-hover:decoration-[#d8b4fe]">
+                  See sites I&apos;ve built
+                </span>
+                <ArrowRight size={16} className="ml-1.5 inline-block text-[#d8b4fe] transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </Link>
           </Reveal>
 
           {/* Profile & Credentials Cards */}
           <Reveal variant="fadeUp" delay={0.65}>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 max-w-2xl">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-2xl lg:max-w-[560px]">
               {/* Card 1 — LinkedIn */}
               <a
                 href={portfolioLinks.linkedIn}
@@ -633,7 +652,7 @@ export const HeroLanding = () => {
                   )}
                 </div>
                 <div className="text-[10px] sm:text-[11px] uppercase tracking-wider text-white/45 font-medium mt-1 group-hover:text-white/60 transition-colors truncate max-w-full">
-                  {leetcodeError ? 'LeetCode Profile' : 'Solved Questions'}
+                  {leetcodeError ? 'Profile' : 'Solved'}
                 </div>
               </a>
 
@@ -660,9 +679,9 @@ export const HeroLanding = () => {
         </div>
       </div>
 
-      {/* Phones: the portrait sits below the content instead of behind it */}
+      {/* Phones and tablets: the portrait sits below the content instead of behind it */}
       {!isDesktop && (
-        <div className="relative z-10 -mb-6 -mt-16 flex select-none justify-center">
+        <div className="relative z-10 -mb-6 -mt-16 flex select-none md:mt-6 justify-center">
           <DotPortrait alt={personalInfo.name} className="relative h-[62svh] max-w-full" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#06060a] via-[#06060a]/70 to-transparent" />
         </div>

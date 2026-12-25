@@ -10,8 +10,8 @@ const PORTAL_WORD = 'PANKAJ';
 const DETAILS = [
   { label: 'Currently', body: 'Final year of B.Tech CSE (AI), shipping full-stack and AI products alongside it.' },
   { label: 'Strongest in', body: 'React, Next.js, TypeScript and Node.js, with Python and scikit-learn for the ML side.' },
-  { label: 'Looking for', body: 'A software engineering role where I can own features end to end. Available from 2027, internships now.' },
-  { label: 'Based in', body: `${personalInfo.location}. Open to relocating, on-site or remote.` },
+  { label: 'Recently won', body: '1st place at a 24-hour iOS hackathon, ahead of 50+ teams, with SmartOrbit, a SwiftUI app.' },
+  { label: 'Looking for', body: `A software engineering role from 2027, internships now. Based in ${personalInfo.location}, open to relocating or remote.` },
 ];
 
 /** Fades and lifts an element in over a slice of the scroll progress. */

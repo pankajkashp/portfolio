@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import * as THREE from 'three';
 
-const SRC = '/pankaj.png';
+const SRC = '/pankaj.webp';
+// The photo's proportions, not the file's pixel size.
 const IMG_W = 2606;
 const IMG_H = 2414;
 
