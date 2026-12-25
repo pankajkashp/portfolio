@@ -74,7 +74,7 @@ export const businessSites: BusinessSite[] = [
     id: 'piyush-upadhyay',
     name: 'Piyush Upadhyay',
     kind: 'Video editor portfolio · client site',
-    tagline: 'Cut to the feeling.',
+    tagline: 'Turning potential into brands.',
     summary:
       'A portfolio for a video editor who pitches to agencies and brands abroad. It is built like a vintage film studio: the visitor sees real work in the first ten seconds and can book a project or open WhatsApp in two clicks from anywhere on the page.',
     features: [
@@ -87,7 +87,7 @@ export const businessSites: BusinessSite[] = [
     rebrand:
       'Projects, services, stats and contact details live in JSON files, so new work goes up without touching code.',
     stack: ['Next.js', 'React Three Fiber', 'GSAP', 'Lenis', 'Tailwind CSS'],
-    cover: '/business/video-portfolio/cover.jpg',
+    cover: '/business/video-portfolio/cover-live.jpg',
     githubUrl: 'https://github.com/pankajkashp/Client_portfolio',
   },
   {

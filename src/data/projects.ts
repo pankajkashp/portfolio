@@ -84,6 +84,28 @@ export const projects: Project[] = [
     liveUrl: 'https://codesage.tech',
   },
   {
+    id: '7',
+    title: 'Krikbuzz Live',
+    kind: 'Real-time web app',
+    description: 'A live cricket match centre that never misses a ball.',
+    problem:
+      'Live scores usually lag or skip when the network drops, and fans come back with no idea what they missed.',
+    solution:
+      'A match centre that saves every ball in order, streams it to all fans over WebSockets, and replays whatever a fan missed when they reconnect. Fans can also predict overs, chat and ask questions about the match.',
+    flow: ['Bowl', 'Save', 'Stream', 'Replay', 'Predict'],
+    highlights: [
+      'Every ball reaches every fan live, and missed balls replay in order after a reconnect',
+      'Over predictions with points and a live leaderboard, plus a moderated fan chat',
+      'Ask the match by text or voice in English and Hindi; the numbers come from the database, never from the AI',
+      'Tested on the live site with 50 fans for 45 seconds: no missed or repeated balls, slowest delivery 275 ms',
+    ],
+    proof: ['50 fans tested live, 0 balls missed'],
+    thumbnail: '/projects/krikbuzz.jpg',
+    technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'WebSockets', 'Express', 'Prisma', 'Redis', 'Tailwind CSS', 'Vite', 'Gemini API'],
+    githubUrl: 'https://github.com/pankajkashp/Cricket_buzz',
+    liveUrl: 'https://krikbuzz-live-wdc8.onrender.com',
+  },
+  {
     id: '4',
     title: 'Raju Kirana Store',
     kind: 'Local e-commerce',

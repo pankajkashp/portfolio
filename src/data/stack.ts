@@ -44,7 +44,7 @@ const raw: { name: string; group: string; match?: string[]; extra?: string[] }[]
   { name: 'Node.js', group: 'backend' },
   { name: 'Express', group: 'backend' },
   { name: 'FastAPI', group: 'backend' },
-  { name: 'REST APIs', group: 'backend', extra: ['1', '2'] },
+  { name: 'REST APIs', group: 'backend', extra: ['1', '2', '7'] },
   { name: 'PostgreSQL', group: 'backend' },
   { name: 'Prisma', group: 'backend' },
   { name: 'Supabase', group: 'backend' },
@@ -59,11 +59,11 @@ const raw: { name: string; group: string; match?: string[]; extra?: string[] }[]
   { name: 'Data processing', group: 'ai', extra: ['1'] },
 
   // Security & systems
-  { name: 'JWT auth', group: 'systems', match: ['NextAuth.js'] },
+  { name: 'JWT auth', group: 'systems', match: ['NextAuth.js'], extra: ['7'] },
   { name: 'Webhooks', group: 'systems', extra: ['1'] },
   { name: 'Server-sent events', group: 'systems', extra: ['1'] },
   { name: 'API security', group: 'systems', extra: ['1'] },
-  { name: 'Role-based access', group: 'systems' },
+  { name: 'Role-based access', group: 'systems', extra: ['7'] },
   { name: 'Multi-tenant systems', group: 'systems' },
 
   // Cloud & DevOps
@@ -72,7 +72,7 @@ const raw: { name: string; group: string; match?: string[]; extra?: string[] }[]
   { name: 'Neon', group: 'cloud' },
   { name: 'AWS', group: 'cloud' },
   { name: 'Git & GitHub', group: 'cloud' },
-  { name: 'CI & testing', group: 'cloud' },
+  { name: 'CI & testing', group: 'cloud', extra: ['7'] },
 
   // Integrations
   { name: 'Razorpay', group: 'integrations', match: ['Razorpay', 'Razorpay API'] },
