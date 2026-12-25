@@ -89,6 +89,7 @@ export const businessSites: BusinessSite[] = [
     stack: ['Next.js', 'React Three Fiber', 'GSAP', 'Lenis', 'Tailwind CSS'],
     cover: '/business/video-portfolio/cover-live.jpg',
     githubUrl: 'https://github.com/pankajkashp/Client_portfolio',
+    liveUrl: 'https://piyushupadhyay.me/',
   },
   {
     id: 'mvp-real-estate',
