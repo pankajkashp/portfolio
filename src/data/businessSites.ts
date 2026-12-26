@@ -69,6 +69,7 @@ export const businessSites: BusinessSite[] = [
     stack: ['Next.js', 'React Three Fiber', 'GSAP ScrollTrigger', 'Lenis', 'matter-js', 'Tailwind CSS'],
     cover: '/business/khaak/cover.jpg',
     githubUrl: 'https://github.com/pankajkashp/khaak',
+    liveUrl: 'https://khaak-orcin.vercel.app/',
   },
   {
     id: 'piyush-upadhyay',
